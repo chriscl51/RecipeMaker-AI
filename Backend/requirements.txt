@@ -5,3 +5,6 @@ werkzeug
 ultralytics
 langchain-ollama
 python-multipart
+python-dotenv
+requests
+ollama
