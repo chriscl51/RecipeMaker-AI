@@ -8,9 +8,16 @@ import json
 import re
 import requests
 import logging
+from pathlib import Path
 from pydantic import BaseModel
 from typing import List, Dict
 from dotenv import load_dotenv
+
+try:
+    from opencc import OpenCC
+except ImportError:
+    OpenCC = None
+
 # Initialize FastAPI app
 app = FastAPI()
 load_dotenv()
@@ -45,6 +52,8 @@ STABLE_DIFFUSION_FALLBACK_URL = os.getenv(
 
 # ✅ Set up logging
 logging.basicConfig(level=logging.INFO)
+
+OPENCC_CONVERTER = OpenCC("s2twp") if OpenCC else None
 
 # ✅ Define Pydantic Models
 class RecipeRequest(BaseModel):
@@ -89,16 +98,231 @@ def format_recipe_html(recipe_text: str) -> str:
 
     return "".join(html_parts)
 
-def query_ollama(prompt: str) -> str:
+
+def normalize_traditional_text(text: str) -> str:
+    normalized_text = text
+
+    if OPENCC_CONVERTER:
+        try:
+            normalized_text = OPENCC_CONVERTER.convert(normalized_text)
+        except Exception:
+            pass
+
+    replacements = {
+        "汤匙": "湯匙",
+        "个": "個",
+        "鸡": "雞",
+        "葱": "蔥",
+        "煎饼": "煎餅",
+        "搅拌": "攪拌",
+        "烘烤": "烘烤",
+        "土豆": "馬鈴薯",
+        "西红柿": "番茄",
+    }
+
+    for source, target in replacements.items():
+        normalized_text = normalized_text.replace(source, target)
+    return normalized_text
+
+
+CATALOG_FILE_PATH = Path(__file__).resolve().parent / "data" / "common_recipe_catalog.json"
+
+
+def load_common_recipe_catalog() -> List[Dict[str, object]]:
+    if not CATALOG_FILE_PATH.exists():
+        logging.warning("Recipe catalog file not found: %s", CATALOG_FILE_PATH)
+        return []
+
+    try:
+        with CATALOG_FILE_PATH.open("r", encoding="utf-8") as file:
+            payload = json.load(file)
+    except Exception as exc:
+        logging.exception("Failed to load recipe catalog: %s", exc)
+        return []
+
+    recipes = payload.get("recipes") if isinstance(payload, dict) else []
+    if not isinstance(recipes, list):
+        logging.warning("Invalid recipe catalog format. Expected 'recipes' list.")
+        return []
+
+    normalized = []
+    for item in recipes:
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("name", "")).strip()
+        if not name:
+            continue
+        keywords = item.get("keywords", [])
+        aliases = item.get("aliases", [])
+        if not isinstance(keywords, list):
+            keywords = []
+        if not isinstance(aliases, list):
+            aliases = []
+        normalized.append(
+            {
+                "name": name,
+                "keywords": [str(word).strip() for word in keywords if str(word).strip()],
+                "aliases": [str(alias).strip() for alias in aliases if str(alias).strip()],
+                "region": str(item.get("region", "")).strip(),
+                "category": str(item.get("category", "")).strip(),
+            }
+        )
+
+    logging.info("Loaded %d recipes from %s", len(normalized), CATALOG_FILE_PATH)
+    return normalized
+
+
+COMMON_RECIPE_CATALOG = load_common_recipe_catalog()
+
+
+def _normalize_for_match(text: str) -> str:
+    return re.sub(r"[\s，。！？、;；:：\-_/]+", "", text).lower()
+
+
+def _dish_terms(dish: Dict[str, object]) -> List[str]:
+    terms = [str(dish.get("name", "")).strip()]
+    terms.extend([str(alias).strip() for alias in dish.get("aliases", []) if str(alias).strip()])
+    terms.extend([str(word).strip() for word in dish.get("keywords", []) if str(word).strip()])
+    seen = set()
+    deduped = []
+    for term in terms:
+        if not term or term in seen:
+            continue
+        seen.add(term)
+        deduped.append(term)
+    return deduped
+
+
+def _dish_name_terms(dish: Dict[str, object]) -> List[str]:
+    terms = [str(dish.get("name", "")).strip()]
+    terms.extend([str(alias).strip() for alias in dish.get("aliases", []) if str(alias).strip()])
+    seen = set()
+    deduped = []
+    for term in terms:
+        if not term or term in seen:
+            continue
+        seen.add(term)
+        deduped.append(term)
+    return deduped
+
+
+def _find_requested_dish_candidates(user_query: str) -> List[Dict[str, object]]:
+    compact_query = _normalize_for_match(user_query)
+    candidates = []
+
+    for dish in COMMON_RECIPE_CATALOG:
+        for term in _dish_name_terms(dish):
+            normalized_term = _normalize_for_match(term)
+            if len(normalized_term) < 2:
+                continue
+
+            match_index = compact_query.find(normalized_term)
+            if match_index == -1:
+                continue
+
+            candidates.append(
+                {
+                    "name": str(dish["name"]),
+                    "term": term,
+                    "index": match_index,
+                    "length": len(normalized_term),
+                }
+            )
+
+    return candidates
+
+
+def _known_dish_name_set() -> set[str]:
+    names = set()
+    for dish in COMMON_RECIPE_CATALOG:
+        for term in _dish_name_terms(dish):
+            normalized = _normalize_for_match(term)
+            if normalized:
+                names.add(normalized)
+    return names
+
+
+def match_common_taiwanese_dish(ingredients: List[str], user_query: str) -> Dict[str, object]:
+    text = _normalize_for_match(f"{user_query} {' '.join(ingredients)}")
+    best_match = {"name": "", "score": 0, "matched_keywords": []}
+
+    for dish in COMMON_RECIPE_CATALOG:
+        dish_score = 0
+        matched_keywords = []
+
+        for keyword in _dish_terms(dish):
+            normalized_keyword = _normalize_for_match(keyword)
+            if len(normalized_keyword) < 2:
+                continue
+            if normalized_keyword and normalized_keyword in text:
+                dish_score += 1
+                matched_keywords.append(keyword)
+
+        if dish_score > best_match["score"]:
+            best_match = {
+                "name": dish["name"],
+                "score": dish_score,
+                "matched_keywords": matched_keywords,
+                "region": dish.get("region", ""),
+                "category": dish.get("category", ""),
+            }
+
+    return best_match
+
+def extract_requested_dish_name(user_query: str) -> str:
+    if not user_query:
+        return ""
+
+    request_patterns = [
+        r"(?:我要|我想要|想要|請給我|幫我做|幫我來|幫我弄|做一份|來份|來一份|做個|做個)\s*([^，。！？,\n]{2,20}?)(?:的)?(?:食譜|料理|做法|菜譜)?",
+        r"(?:請做|請幫我做|幫我做)\s*([^，。！？,\n]{2,20}?)(?:的)?(?:食譜|料理|做法|菜譜)?",
+    ]
+
+    for pattern in request_patterns:
+        match = re.search(pattern, user_query)
+        if match:
+            candidate_text = match.group(1).strip()
+            compact_candidate = _normalize_for_match(candidate_text)
+            if compact_candidate:
+                for dish in COMMON_RECIPE_CATALOG:
+                    for term in _dish_name_terms(dish):
+                        normalized_term = _normalize_for_match(term)
+                        if len(normalized_term) < 2:
+                            continue
+                        if normalized_term in compact_candidate:
+                            return str(dish["name"])
+
+    candidates = _find_requested_dish_candidates(user_query)
+    if candidates:
+        candidates.sort(key=lambda item: (-item["length"], item["index"]))
+        return candidates[0]["name"]
+
+    quoted_patterns = [r"「([^」]{2,20})」", r'"([^"]{2,20})"']
+    for pattern in quoted_patterns:
+        match = re.search(pattern, user_query)
+        if match:
+            dish_name = match.group(1).strip()
+            if dish_name:
+                return dish_name
+
+    return ""
+
+def query_ollama(prompt: str, system: str | None = None) -> str:
     try:
         import ollama
     except ImportError as exc:
         raise HTTPException(status_code=500, detail=f"Ollama client is not installed: {exc}")
 
     try:
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+
         response = ollama.chat(
             model=OLLAMA_MODEL,
-            messages=[{"role": "user", "content": prompt}],
+            messages=messages,
+            options={"temperature": 0.3},
         )
         content = response.get("message", {}).get("content", "")
         if not content:
@@ -110,14 +334,24 @@ def query_ollama(prompt: str) -> str:
         raise HTTPException(status_code=500, detail=f"Error calling Ollama: {exc}")
 
 
-def build_recipe_prompt(ingredients: List[str], user_query: str) -> str:
+def build_recipe_prompt(ingredients: List[str], user_query: str, requested_dish_name: str = "") -> str:
     ingredient_text = ", ".join(ingredients) if ingredients else "No detected ingredients"
     user_request = user_query.strip() or "請根據這些食材推薦一道適合台式家常菜的食譜，並幫我生成料理照片。"
+    dish_lock_text = ""
+    if requested_dish_name:
+        dish_lock_text = (
+            f"使用者已指定菜名：{requested_dish_name}。"
+            f"請務必將料理名稱固定為『{requested_dish_name}』，不得改寫、不得翻譯、不得變成其他菜名。"
+            f"第一行必須輸出：菜名：{requested_dish_name}。"
+        )
     return (
-        "你是一位專業廚師與食譜設計助理。請根據使用者提供的圖片辨識結果與提問，"
-        "產生一份實用、好做、適合家用的建議食譜。請用繁體中文，內容要有："
-        "料理名稱、所需材料、步驟、可替代食材與簡短小技巧。"
-        "如果食材不足，請主動補足合理的常見食材建議。不要提到你是模型，也不要輸出 JSON。\n\n"
+        "請根據使用者提供的食材與提問，產生一份實用、好做、適合台式家常菜的建議食譜。"
+        "請務必使用台灣繁體中文（zh-TW / 正體中文），不要夾雜英文、不要亂用翻譯腔、不要輸出 JSON。"
+        "禁止使用簡體字；若遇到食材或步驟名稱，請優先使用台灣常見寫法。"
+        "請只輸出食譜內容，並且至少包含以下區塊：料理名稱、食材清單、料理步驟、可替代食材、小技巧。"
+        "如果食材不足，請主動補足合理的常見食材建議，讓菜可以真的做出來。\n\n"
+        f"常見食譜比對結果：{requested_dish_name or '無'}。"
+        f"{dish_lock_text}\n"
         f"Detected ingredients: {ingredient_text}\n"
         f"User prompt: {user_request}\n\nRecipe:"
     )
@@ -125,19 +359,29 @@ def build_recipe_prompt(ingredients: List[str], user_query: str) -> str:
 
 def build_image_prompt(recipe_text: str) -> str:
     return (
-        "Create a realistic, appetizing food photography prompt for Stable Diffusion. "
-        "Focus on the final plated dish, natural lighting, shallow depth of field, "
-        "professional studio photography, high detail, and clean composition. Return only the image prompt text.\n\n"
+        "Convert the following recipe into one concise English Stable Diffusion food photography prompt. "
+        "Use only clean image-description phrases. Do not add explanations, labels, quotation marks, or markdown. "
+        "Focus on the plated finished dish, natural lighting, shallow depth of field, professional studio photography, and high detail.\n\n"
         f"Recipe details:\n{recipe_text}\n\nImage prompt:"
     )
 
 
-def build_upload_prompt(ingredients: List[str]) -> str:
+def build_upload_prompt(ingredients: List[str], requested_dish_name: str = "") -> str:
     ingredient_text = ", ".join(ingredients) if ingredients else "No detected ingredients"
+    dish_lock_text = ""
+    if requested_dish_name:
+        dish_lock_text = (
+            f"使用者已指定菜名：{requested_dish_name}。"
+            f"請務必將料理名稱固定為『{requested_dish_name}』，不得改寫、不得翻譯、不得變成其他菜名。"
+            f"第一行必須輸出：菜名：{requested_dish_name}。"
+        )
     return (
-        "你是一位專業廚師與食譜設計助理。請根據使用者上傳的食材，"
-        "產生一份適合台式家常菜的建議食譜。請用繁體中文，並用簡潔的段落列出："
-        "料理名稱、所需材料、步驟、替代食材、以及簡短的小技巧。不要輸出 JSON。\n\n"
+        "請根據使用者上傳的食材，產生一份適合台式家常菜的建議食譜。"
+        "請務必使用台灣繁體中文（zh-TW / 正體中文），不要夾雜英文、不要亂用翻譯腔、不要輸出 JSON。"
+        "禁止使用簡體字；若遇到食材或步驟名稱，請優先使用台灣常見寫法。"
+        "請只輸出食譜內容，並且至少包含以下區塊：料理名稱、食材清單、料理步驟、替代食材、以及簡短的小技巧。\n\n"
+        f"常見食譜比對結果：{requested_dish_name or '無'}。"
+        f"{dish_lock_text}\n"
         f"Detected ingredients: {ingredient_text}\n\nRecipe:"
     )
 
@@ -153,6 +397,23 @@ def parse_ingredient_text(raw_text: str) -> List[str]:
         if cleaned:
             ingredients.append(cleaned)
     return ingredients
+
+
+def looks_like_single_ingredient_query(text: str) -> bool:
+    compact = _normalize_for_match(text)
+    if not compact:
+        return False
+
+    if compact in _known_dish_name_set():
+        return False
+
+    if compact in {"雞蛋", "蛋", "番茄", "牛肉", "雞肉", "豬肉", "魚", "蝦", "豆腐"}:
+        return True
+
+    if len(re.split(r"[\s，。！？、;；:：\-_/]+", text.strip())) == 1 and len(compact) <= 6:
+        return True
+
+    return False
 
 
 def generate_stable_diffusion_image(prompt: str) -> Dict[str, str]:
@@ -188,20 +449,59 @@ def generate_stable_diffusion_image(prompt: str) -> Dict[str, str]:
     raise HTTPException(status_code=500, detail=f"Stable Diffusion request failed: {last_error}")
 
 
-def generate_recipe_payload(ingredients: List[str], user_query: str, include_image: bool = False) -> Dict[str, str]:
-    prompt = build_recipe_prompt(ingredients, user_query)
-    recipe_text = query_ollama(prompt)
+def generate_recipe_payload(
+    ingredients: List[str],
+    user_query: str,
+    include_image: bool = False,
+    force_plain_recipe: bool = False,
+) -> Dict[str, str]:
+    requested_dish_name = "" if force_plain_recipe else extract_requested_dish_name(user_query)
+    matched_dish = {"name": "", "score": 0, "matched_keywords": []}
+    if not force_plain_recipe:
+        matched_dish = match_common_taiwanese_dish(ingredients, user_query)
+        if not requested_dish_name and matched_dish.get("score", 0) > 0:
+            requested_dish_name = str(matched_dish["name"])
+
+    prompt = build_recipe_prompt(ingredients, user_query, requested_dish_name=requested_dish_name)
+    recipe_text = query_ollama(
+        prompt,
+        system=(
+            "你是台灣在地的家常菜食譜助理。"
+            "你的唯一任務是輸出台灣繁體中文（zh-TW / 正體中文）食譜。"
+            "不要使用簡體字，不要混入英文，不要翻譯腔，不要輸出 JSON，不要提及你是 AI。"
+            "請把單位寫成中文，例如：湯匙、茶匙、克、毫升、片、顆、條。"
+            "請以家常、實用、可直接照做的語氣回答。"
+            + (
+                f"使用者已指定菜名為『{requested_dish_name}』時，第一行必須輸出完全相同的菜名，不可自行改名。"
+                if requested_dish_name
+                else ""
+            )
+        ),
+    )
+    recipe_text = normalize_traditional_text(recipe_text)
     details = [line.strip() for line in recipe_text.strip().split("\n") if line.strip()]
+    response_title = requested_dish_name or "Chatbot Response"
 
     response_data = {
-        "title": "Chatbot Response",
+        "title": response_title,
         "suggestion": user_query,
         "details": details,
         "html": format_recipe_html(recipe_text),
     }
 
+    if requested_dish_name:
+        response_data["requested_dish_name"] = requested_dish_name
+    if matched_dish.get("name"):
+        response_data["matched_common_dish"] = matched_dish
+
     if include_image:
-        image_prompt = query_ollama(build_image_prompt(recipe_text))
+        image_prompt = query_ollama(
+            build_image_prompt(recipe_text),
+            system=(
+                "You write concise English Stable Diffusion food photography prompts. "
+                "Only return the image prompt itself. No markdown, no quotes, no explanations."
+            ),
+        )
         image_result = generate_stable_diffusion_image(image_prompt)
         response_data["image_prompt"] = image_prompt
         response_data["image"] = image_result["image"]
@@ -268,13 +568,6 @@ async def upload(files: List[UploadFile] = File(...)):
         "ingredients": aggregated_ingredients,
     }
 
-    auto_result = generate_recipe_payload(
-        ingredients,
-        "請根據這些食材推薦一道適合台式家常菜的食譜，並幫我生成料理照片。",
-        include_image=True,
-    )
-    response_data.update(auto_result)
-
     return response_data
 
 # ✅ API to generate a recipe based on detected ingredients
@@ -305,6 +598,8 @@ async def chatbot_response(query: ChatbotQuery):
     user_query = query.query.strip()
     ingredient_text = query.ingredients_text.strip()
     text_ingredients = parse_ingredient_text(ingredient_text)
+    requested_dish_name = extract_requested_dish_name(user_query)
+    single_ingredient_query = query.input_mode != "text" and looks_like_single_ingredient_query(user_query)
 
     if not user_query and not ingredient_text and not app.state.ingredients:
         raise HTTPException(status_code=400, detail="Query or ingredients text not provided")
@@ -312,6 +607,18 @@ async def chatbot_response(query: ChatbotQuery):
     try:
         if query.input_mode == "text" and text_ingredients:
             return generate_recipe_payload(text_ingredients, user_query, include_image=query.generate_image)
+
+        if user_query and requested_dish_name and not text_ingredients:
+            return generate_recipe_payload([requested_dish_name], user_query, include_image=query.generate_image)
+
+        if single_ingredient_query and not app.state.ingredients:
+            ingredient_list = parse_ingredient_text(user_query) or [user_query]
+            return generate_recipe_payload(
+                ingredient_list,
+                user_query,
+                include_image=query.generate_image,
+                force_plain_recipe=True,
+            )
 
         active_ingredients = app.state.ingredients or text_ingredients
         return generate_recipe_payload(active_ingredients, user_query, include_image=query.generate_image)

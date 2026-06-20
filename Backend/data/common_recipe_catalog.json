@@ -1,0 +1,1801 @@
+{
+  "version": 1,
+  "description": "Common Taiwanese and Western home recipes for quick dish matching.",
+  "recipes": [
+    {
+      "name": "三杯雞",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": ["台式三杯雞"],
+      "keywords": ["三杯雞", "雞肉", "老薑", "麻油", "米酒", "醬油", "九層塔"]
+    },
+    {
+      "name": "宮保雞丁",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["宮保雞丁", "雞肉", "花生", "辣椒", "乾辣椒"]
+    },
+    {
+      "name": "蔥爆牛肉",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["蔥爆牛肉", "牛肉", "青蔥", "蔥", "醬油"]
+    },
+    {
+      "name": "麻婆豆腐",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["麻婆豆腐", "豆腐", "絞肉", "辣豆瓣醬", "辣椒"]
+    },
+    {
+      "name": "番茄炒蛋",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["番茄炒蛋", "番茄", "雞蛋", "蛋"]
+    },
+    {
+      "name": "蛋餅",
+      "region": "taiwan",
+      "category": "早餐點心",
+      "aliases": ["台式蛋餅", "中式蛋餅", "早餐蛋餅"],
+      "keywords": ["蛋餅", "雞蛋", "麵粉", "蔥", "餅皮"]
+    },
+    {
+      "name": "菜脯蛋",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["菜脯蛋", "菜脯", "雞蛋"]
+    },
+    {
+      "name": "蒸蛋",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": ["水蒸蛋", "蒸水蛋", "蛋花蒸蛋"],
+      "keywords": ["蒸蛋", "雞蛋", "高湯", "醬油", "蔥花"]
+    },
+    {
+      "name": "薑絲大腸",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": ["薑絲炒大腸"],
+      "keywords": ["薑絲大腸", "大腸", "薑絲", "醋"]
+    },
+    {
+      "name": "滷肉飯",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["滷肉飯", "豬絞肉", "五花肉", "醬油", "滷"]
+    },
+    {
+      "name": "蒜泥白肉",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["蒜泥白肉", "豬肉", "五花肉", "蒜頭", "蒜泥"]
+    },
+    {
+      "name": "蔥爆豬肉",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["蔥爆豬肉", "豬肉", "青蔥", "蔥", "醬油"]
+    },
+    {
+      "name": "客家小炒",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["客家小炒", "五花肉", "魷魚", "豆干", "芹菜", "醬油"]
+    },
+    {
+      "name": "回鍋肉",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["回鍋肉", "豬肉", "五花肉", "豆瓣醬", "辣椒"]
+    },
+    {
+      "name": "五更腸旺",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["五更腸旺", "大腸", "鴨血", "豆瓣醬", "辣椒"]
+    },
+    {
+      "name": "鳳梨糖醋里肌",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["鳳梨糖醋里肌", "里肌", "豬里肌", "鳳梨", "糖醋"]
+    },
+    {
+      "name": "青椒炒肉絲",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["青椒炒肉絲", "青椒", "肉絲", "豬肉絲", "醬油"]
+    },
+    {
+      "name": "京醬肉絲",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["京醬肉絲", "肉絲", "甜麵醬", "蔥絲", "豬肉"]
+    },
+    {
+      "name": "蒜苗炒臘肉",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": ["蒜苗炒鹹豬肉"],
+      "keywords": ["蒜苗炒臘肉", "蒜苗", "臘肉", "鹹豬肉"]
+    },
+    {
+      "name": "木須肉",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["木須肉", "木耳", "肉絲", "蛋", "雞蛋"]
+    },
+    {
+      "name": "螞蟻上樹",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["螞蟻上樹", "冬粉", "肉燥", "絞肉"]
+    },
+    {
+      "name": "蒼蠅頭",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["蒼蠅頭", "韭菜花", "肉末", "皮蛋"]
+    },
+    {
+      "name": "蔭瓜仔肉",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["蔭瓜仔肉", "蔭瓜", "肉餅", "絞肉"]
+    },
+    {
+      "name": "芹菜炒管骨",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": ["芹菜炒豬肚"],
+      "keywords": ["芹菜炒管骨", "芹菜", "管骨", "豬肚"]
+    },
+    {
+      "name": "泡菜炒豬肉",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["泡菜炒豬肉", "泡菜", "豬肉", "五花肉"]
+    },
+    {
+      "name": "九層塔炒大腸",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["九層塔炒大腸", "九層塔", "大腸"]
+    },
+    {
+      "name": "打拋豬",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": ["台式打拋豬"],
+      "keywords": ["打拋豬", "豬絞肉", "九層塔", "辣椒", "魚露"]
+    },
+    {
+      "name": "鹹菜炒豬肚",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["鹹菜炒豬肚", "鹹菜", "豬肚"]
+    },
+    {
+      "name": "豆干炒肉絲",
+      "region": "taiwan",
+      "category": "豬肉",
+      "aliases": [],
+      "keywords": ["豆干炒肉絲", "豆干", "肉絲", "豬肉絲"]
+    },
+    {
+      "name": "沙茶牛肉",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["沙茶牛肉", "牛肉", "沙茶醬", "蔥"]
+    },
+    {
+      "name": "芥蘭牛肉",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["芥蘭牛肉", "芥蘭", "牛肉"]
+    },
+    {
+      "name": "空心菜炒牛肉",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["空心菜炒牛肉", "空心菜", "牛肉"]
+    },
+    {
+      "name": "黑胡椒牛柳",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["黑胡椒牛柳", "牛柳", "黑胡椒"]
+    },
+    {
+      "name": "蠔油牛肉",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["蠔油牛肉", "牛肉", "蠔油"]
+    },
+    {
+      "name": "青椒炒牛肉",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["青椒炒牛肉", "青椒", "牛肉"]
+    },
+    {
+      "name": "牛肉麵",
+      "region": "taiwan",
+      "category": "麵食",
+      "aliases": ["紅燒牛肉麵", "清燉牛肉麵", "台式牛肉麵"],
+      "keywords": ["牛肉麵", "牛腱", "牛肋條", "麵條", "牛骨湯", "紅燒", "清燉", "蔥花", "白蘿蔔"]
+    },
+    {
+      "name": "辣子雞丁",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["辣子雞丁", "雞丁", "乾辣椒", "花椒"]
+    },
+    {
+      "name": "左宗棠雞",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["左宗棠雞", "雞肉", "甜辣醬", "辣椒"]
+    },
+    {
+      "name": "塔香炒鴨肉",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["塔香炒鴨肉", "鴨肉", "九層塔"]
+    },
+    {
+      "name": "韭菜花炒雞胗",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["韭菜花炒雞胗", "韭菜花", "雞胗"]
+    },
+    {
+      "name": "蒜苗炒雞雜",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": [],
+      "keywords": ["蒜苗炒雞雜", "蒜苗", "雞雜"]
+    },
+    {
+      "name": "麻油雞酒",
+      "region": "taiwan",
+      "category": "雞鴨牛",
+      "aliases": ["麻油雞"],
+      "keywords": ["麻油雞酒", "麻油", "雞肉", "米酒", "老薑"]
+    },
+    {
+      "name": "鳳梨蝦球",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["鳳梨蝦球", "蝦球", "鳳梨", "美乃滋"]
+    },
+    {
+      "name": "生炒花枝",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["生炒花枝", "花枝", "薑", "芹菜"]
+    },
+    {
+      "name": "炒塔香蛤蜊",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": ["塔香蛤蜊"],
+      "keywords": ["炒塔香蛤蜊", "蛤蜊", "九層塔", "蒜頭"]
+    },
+    {
+      "name": "海瓜子",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["海瓜子", "九層塔", "蒜頭"]
+    },
+    {
+      "name": "薑絲炒透抽",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["薑絲炒透抽", "透抽", "薑絲"]
+    },
+    {
+      "name": "宮保魷魚",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["宮保魷魚", "魷魚", "乾辣椒", "花生"]
+    },
+    {
+      "name": "芹菜炒魷魚",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["芹菜炒魷魚", "芹菜", "魷魚"]
+    },
+    {
+      "name": "豆豉鮮蚵",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["豆豉鮮蚵", "鮮蚵", "豆豉"]
+    },
+    {
+      "name": "蔭瓜虱目魚肚",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["蔭瓜虱目魚肚", "虱目魚肚", "蔭瓜"]
+    },
+    {
+      "name": "蒜香椒鹽蝦",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["蒜香椒鹽蝦", "蝦", "蒜頭", "椒鹽"]
+    },
+    {
+      "name": "避風塘炒蝦",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["避風塘炒蝦", "蝦", "蒜酥"]
+    },
+    {
+      "name": "滑蛋蝦仁",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["滑蛋蝦仁", "蝦仁", "雞蛋"]
+    },
+    {
+      "name": "韭菜炒蝦米",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": ["韭菜花炒蝦米"],
+      "keywords": ["韭菜炒蝦米", "韭菜", "蝦米"]
+    },
+    {
+      "name": "鹹酥蝦",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["鹹酥蝦", "蝦", "胡椒鹽"]
+    },
+    {
+      "name": "桂花炒蟹",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["桂花炒蟹", "螃蟹", "洋蔥", "蛋"]
+    },
+    {
+      "name": "三杯透抽",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["三杯透抽", "透抽", "三杯", "九層塔"]
+    },
+    {
+      "name": "麻油雙腰",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["麻油雙腰", "腰花", "麻油", "豬腰"]
+    },
+    {
+      "name": "丁香魚炒苦瓜",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["丁香魚炒苦瓜", "丁香魚", "苦瓜"]
+    },
+    {
+      "name": "辣椒炒小魚乾",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["辣椒炒小魚乾", "小魚乾", "辣椒"]
+    },
+    {
+      "name": "蒜苗炒鯊魚肉",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["蒜苗炒鯊魚肉", "蒜苗", "鯊魚肉"]
+    },
+    {
+      "name": "紅燒吳郭魚",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["紅燒吳郭魚", "吳郭魚", "醬油"]
+    },
+    {
+      "name": "糖醋魚片",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["糖醋魚片", "魚片", "糖醋"]
+    },
+    {
+      "name": "豆瓣魚片",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["豆瓣魚片", "魚片", "豆瓣醬"]
+    },
+    {
+      "name": "醬爆中卷",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["醬爆中卷", "中卷", "醬爆"]
+    },
+    {
+      "name": "蔥油鮮魚片",
+      "region": "taiwan",
+      "category": "海鮮",
+      "aliases": [],
+      "keywords": ["蔥油鮮魚片", "鮮魚片", "蔥油"]
+    },
+    {
+      "name": "紅燒豆腐",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["紅燒豆腐", "豆腐", "醬油"]
+    },
+    {
+      "name": "家常豆腐",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["家常豆腐", "豆腐", "肉片", "蔬菜"]
+    },
+    {
+      "name": "老皮嫩肉",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["老皮嫩肉", "炸豆腐", "豆腐"]
+    },
+    {
+      "name": "蟹黃豆腐煲",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["蟹黃豆腐煲", "豆腐", "蟹黃"]
+    },
+    {
+      "name": "鹹蛋豆腐",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["鹹蛋豆腐", "豆腐", "鹹蛋"]
+    },
+    {
+      "name": "三杯豆腐",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["三杯豆腐", "豆腐", "九層塔", "麻油"]
+    },
+    {
+      "name": "九層塔烘蛋",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": ["九層塔炒蛋"],
+      "keywords": ["九層塔烘蛋", "九層塔", "雞蛋"]
+    },
+    {
+      "name": "蝦仁炒蛋",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["蝦仁炒蛋", "蝦仁", "雞蛋"]
+    },
+    {
+      "name": "皮蛋地瓜葉",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["皮蛋地瓜葉", "皮蛋", "地瓜葉"]
+    },
+    {
+      "name": "金沙豆腐",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["金沙豆腐", "鹹蛋黃", "豆腐"]
+    },
+    {
+      "name": "韭菜炒鴨血",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["韭菜炒鴨血", "韭菜", "鴨血"]
+    },
+    {
+      "name": "肉末燒豆腐",
+      "region": "taiwan",
+      "category": "豆腐蛋",
+      "aliases": [],
+      "keywords": ["肉末燒豆腐", "豆腐", "肉末"]
+    },
+    {
+      "name": "蒜炒空心菜",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": ["腐乳空心菜"],
+      "keywords": ["蒜炒空心菜", "空心菜", "蒜頭"]
+    },
+    {
+      "name": "蒜炒高麗菜",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["蒜炒高麗菜", "高麗菜", "蒜頭"]
+    },
+    {
+      "name": "櫻花蝦高麗菜",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["櫻花蝦高麗菜", "高麗菜", "櫻花蝦"]
+    },
+    {
+      "name": "薑絲炒番薯葉",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["薑絲炒番薯葉", "番薯葉", "薑絲"]
+    },
+    {
+      "name": "金沙苦瓜",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["金沙苦瓜", "苦瓜", "鹹蛋黃"]
+    },
+    {
+      "name": "鹹蛋杏鮑菇",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["鹹蛋杏鮑菇", "杏鮑菇", "鹹蛋"]
+    },
+    {
+      "name": "乾煸四季豆",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["乾煸四季豆", "四季豆"]
+    },
+    {
+      "name": "塔香茄子",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["塔香茄子", "茄子", "九層塔"]
+    },
+    {
+      "name": "肉絲炒開陽絲瓜",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["肉絲炒開陽絲瓜", "絲瓜", "蝦米", "肉絲"]
+    },
+    {
+      "name": "培根炒高麗菜乾",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["培根炒高麗菜乾", "高麗菜乾", "培根"]
+    },
+    {
+      "name": "蒜香炒蘆筍",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["蒜香炒蘆筍", "蘆筍", "蒜頭"]
+    },
+    {
+      "name": "丁香炒蘇",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": ["丁香炒山蘇"],
+      "keywords": ["丁香炒蘇", "山蘇", "丁香"]
+    },
+    {
+      "name": "炒水蓮",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["炒水蓮", "水蓮", "薑絲", "香菇", "枸杞"]
+    },
+    {
+      "name": "清炒大豆苗",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["清炒大豆苗", "大豆苗"]
+    },
+    {
+      "name": "蠔油香菇",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["蠔油香菇", "香菇", "蠔油"]
+    },
+    {
+      "name": "辣炒酸菜筍絲",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["辣炒酸菜筍絲", "酸菜", "筍絲", "辣椒"]
+    },
+    {
+      "name": "芹菜炒豆包",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["芹菜炒豆包", "芹菜", "豆包"]
+    },
+    {
+      "name": "川耳",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": ["黑木耳"],
+      "keywords": ["川耳", "黑木耳"]
+    },
+    {
+      "name": "韭菜炒豆芽",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["韭菜炒豆芽", "韭菜", "豆芽"]
+    },
+    {
+      "name": "蔥爆杏鮑菇",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["蔥爆杏鮑菇", "杏鮑菇", "蔥"]
+    },
+    {
+      "name": "蒜苗炒香菇",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["蒜苗炒香菇", "蒜苗", "香菇"]
+    },
+    {
+      "name": "薑絲炒川七",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["薑絲炒川七", "川七", "薑絲"]
+    },
+    {
+      "name": "鹹豬肉炒高麗菜",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["鹹豬肉炒高麗菜", "鹹豬肉", "高麗菜"]
+    },
+    {
+      "name": "蝦醬空心菜",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["蝦醬空心菜", "空心菜", "蝦醬"]
+    },
+    {
+      "name": "鮮菇炒青椒",
+      "region": "taiwan",
+      "category": "蔬菜菇類",
+      "aliases": [],
+      "keywords": ["鮮菇炒青椒", "鮮菇", "青椒"]
+    },
+
+    {
+      "name": "法式紅酒燉雞",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Coq au Vin"],
+      "keywords": ["法式紅酒燉雞", "coq au vin", "雞肉", "紅酒", "培根", "蘑菇"]
+    },
+    {
+      "name": "法式白醬燉雞",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Fricassee"],
+      "keywords": ["法式白醬燉雞", "fricassee", "雞肉", "奶油", "白醬"]
+    },
+    {
+      "name": "義式獵人燴雞",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Chicken Cacciatore"],
+      "keywords": ["義式獵人燴雞", "chicken cacciatore", "雞肉", "番茄", "橄欖"]
+    },
+    {
+      "name": "美式炸雞",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Southern Fried Chicken"],
+      "keywords": ["美式炸雞", "southern fried chicken", "雞肉", "炸雞"]
+    },
+    {
+      "name": "英式烤全雞配馬鈴薯",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Sunday Roast Chicken"],
+      "keywords": ["英式烤全雞配馬鈴薯", "sunday roast chicken", "烤雞", "馬鈴薯"]
+    },
+    {
+      "name": "蒜香奶油煎雞胸",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Garlic Butter Chicken Breast"],
+      "keywords": ["蒜香奶油煎雞胸", "garlic butter chicken breast", "雞胸", "奶油", "蒜"]
+    },
+    {
+      "name": "帕瑪森乾酪焗雞排",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Chicken Parmigiana"],
+      "keywords": ["帕瑪森乾酪焗雞排", "chicken parmigiana", "雞排", "帕瑪森", "番茄醬"]
+    },
+    {
+      "name": "檸檬香煎雞排",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Piccata"],
+      "keywords": ["檸檬香煎雞排", "piccata", "雞排", "檸檬", "奶油"]
+    },
+    {
+      "name": "藍帶雞排",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Cordon Bleu"],
+      "keywords": ["藍帶雞排", "cordon bleu", "雞排", "起司", "火腿"]
+    },
+    {
+      "name": "美式水牛城辣雞翅",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Buffalo Wings"],
+      "keywords": ["美式水牛城辣雞翅", "buffalo wings", "雞翅", "辣醬"]
+    },
+    {
+      "name": "義式香草烤雞腿",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Herbed Roasted Chicken Thighs"],
+      "keywords": ["義式香草烤雞腿", "herbed roasted chicken thighs", "雞腿", "香草"]
+    },
+    {
+      "name": "蘑菇奶油雞肉",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Creamy Mushroom Chicken"],
+      "keywords": ["蘑菇奶油雞肉", "creamy mushroom chicken", "雞肉", "蘑菇", "鮮奶油"]
+    },
+    {
+      "name": "法式油封鴨腿",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Duck Confit"],
+      "keywords": ["法式油封鴨腿", "duck confit", "鴨腿", "鴨油"]
+    },
+    {
+      "name": "香煎鴨胸配橙汁醬",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Duck a l'Orange", "Duck a l Orange"],
+      "keywords": ["香煎鴨胸配橙汁醬", "duck a l'orange", "鴨胸", "橙汁"]
+    },
+    {
+      "name": "雞肉法士達",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Chicken Fajitas"],
+      "keywords": ["雞肉法士達", "chicken fajitas", "雞肉", "甜椒", "洋蔥"]
+    },
+    {
+      "name": "美式雞肉派",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Chicken Pot Pie"],
+      "keywords": ["美式雞肉派", "chicken pot pie", "雞肉", "派皮", "奶油白醬"]
+    },
+    {
+      "name": "希臘檸檬烤雞",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Greek Lemon Chicken"],
+      "keywords": ["希臘檸檬烤雞", "greek lemon chicken", "雞肉", "檸檬", "牛至"]
+    },
+    {
+      "name": "香料手撕雞",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Pulled Chicken"],
+      "keywords": ["香料手撕雞", "pulled chicken", "雞肉", "慢燉", "香料"]
+    },
+    {
+      "name": "西班牙烤雞肉串",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["Pinchos Morunos"],
+      "keywords": ["西班牙烤雞肉串", "pinchos morunos", "雞肉串", "孜然", "辣椒粉"]
+    },
+    {
+      "name": "BBQ Chicken Drumsticks",
+      "region": "western",
+      "category": "雞鴨與禽類",
+      "aliases": ["照燒烤雞肋排", "燒烤醬烤雞肋排"],
+      "keywords": ["bbq chicken drumsticks", "照燒", "燒烤醬", "雞腿"]
+    },
+
+    {
+      "name": "羅宋湯",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Borscht"],
+      "keywords": ["羅宋湯", "borscht", "牛肉", "甜菜根", "高麗菜"]
+    },
+    {
+      "name": "法式紅酒燉牛肉",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Beef Bourguignon"],
+      "keywords": ["法式紅酒燉牛肉", "beef bourguignon", "牛肉", "紅酒", "蘑菇"]
+    },
+    {
+      "name": "英式燉牛肉派",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Steak and Ale Pie"],
+      "keywords": ["英式燉牛肉派", "steak and ale pie", "牛肉", "啤酒", "派"]
+    },
+    {
+      "name": "英式牧羊人派",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Shepherd's Pie", "Cottage Pie"],
+      "keywords": ["英式牧羊人派", "shepherd's pie", "cottage pie", "絞肉", "馬鈴薯泥"]
+    },
+    {
+      "name": "美式烘肉餅",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Meatloaf"],
+      "keywords": ["美式烘肉餅", "meatloaf", "絞肉", "番茄醬"]
+    },
+    {
+      "name": "俄式燉牛肉",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Beef Stroganoff"],
+      "keywords": ["俄式燉牛肉", "beef stroganoff", "牛肉", "酸奶油", "蘑菇"]
+    },
+    {
+      "name": "美式香煎肋眼牛排",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Pan-Seared Ribeye Steak"],
+      "keywords": ["美式香煎肋眼牛排", "pan-seared ribeye steak", "肋眼", "牛排"]
+    },
+    {
+      "name": "義式燉牛膝",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Ossobuco"],
+      "keywords": ["義式燉牛膝", "ossobuco", "牛膝", "白酒", "番茄"]
+    },
+    {
+      "name": "義式茄汁牛肉丸",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Italian Meatballs in Marinara"],
+      "keywords": ["義式茄汁牛肉丸", "italian meatballs", "牛肉丸", "番茄醬"]
+    },
+    {
+      "name": "匈牙利燉牛肉",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Goulash"],
+      "keywords": ["匈牙利燉牛肉", "goulash", "牛肉", "紅椒粉"]
+    },
+    {
+      "name": "美式起司漢堡排",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Salisbury Steak"],
+      "keywords": ["美式起司漢堡排", "salisbury steak", "漢堡排", "牛絞肉"]
+    },
+    {
+      "name": "香煎牛肝配洋蔥",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Liver and Onions"],
+      "keywords": ["香煎牛肝配洋蔥", "liver and onions", "牛肝", "洋蔥"]
+    },
+    {
+      "name": "慢燉手撕牛肉",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Pulled Beef"],
+      "keywords": ["慢燉手撕牛肉", "pulled beef", "牛肉", "慢燉"]
+    },
+    {
+      "name": "法式紅酒醬煎牛排",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Steak au Poivre"],
+      "keywords": ["法式紅酒醬煎牛排", "steak au poivre", "牛排", "黑胡椒", "紅酒醬"]
+    },
+    {
+      "name": "愛爾蘭燉羊肉",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Irish Lamb Stew"],
+      "keywords": ["愛爾蘭燉羊肉", "irish lamb stew", "羊肉", "馬鈴薯"]
+    },
+    {
+      "name": "迷迭香烤羊小排",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Roasted Rack of Lamb"],
+      "keywords": ["迷迭香烤羊小排", "roasted rack of lamb", "羊小排", "迷迭香"]
+    },
+    {
+      "name": "希臘燉羊肉",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Kleftiko"],
+      "keywords": ["希臘燉羊肉", "kleftiko", "羊肉", "檸檬", "蒜"]
+    },
+    {
+      "name": "美式慢烤牛胸肉",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["BBQ Beef Brisket"],
+      "keywords": ["美式慢烤牛胸肉", "bbq beef brisket", "牛胸肉", "煙燻"]
+    },
+    {
+      "name": "費城牛肉起司三明治內餡",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Philly Cheesesteak Skillet"],
+      "keywords": ["費城牛肉起司三明治內餡", "philly cheesesteak skillet", "牛肉", "起司", "甜椒"]
+    },
+    {
+      "name": "黑胡椒炒牛柳仔",
+      "region": "western",
+      "category": "牛肉與羊肉",
+      "aliases": ["Beef Stir-Fry"],
+      "keywords": ["黑胡椒炒牛柳仔", "beef stir-fry", "牛柳", "黑胡椒"]
+    },
+
+    {
+      "name": "德式燉豬腳",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Eisbein"],
+      "keywords": ["德式燉豬腳", "eisbein", "豬腳", "酸菜"]
+    },
+    {
+      "name": "德式炸豬排",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Schnitzel"],
+      "keywords": ["德式炸豬排", "schnitzel", "豬排", "麵包粉"]
+    },
+    {
+      "name": "美式煙燻烤肋排",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["BBQ Pork Ribs"],
+      "keywords": ["美式煙燻烤肋排", "bbq pork ribs", "豬肋排", "燒烤醬"]
+    },
+    {
+      "name": "手撕豬肉",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Pulled Pork"],
+      "keywords": ["手撕豬肉", "pulled pork", "豬肉", "慢燉"]
+    },
+    {
+      "name": "英式香腸配馬鈴薯泥",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Bangers and Mash"],
+      "keywords": ["英式香腸配馬鈴薯泥", "bangers and mash", "香腸", "馬鈴薯泥"]
+    },
+    {
+      "name": "法式香煎豬排配蘋果醬",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Pork Chops with Apples"],
+      "keywords": ["法式香煎豬排配蘋果醬", "pork chops with apples", "豬排", "蘋果"]
+    },
+    {
+      "name": "美式培根起司通心粉",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Mac and Cheese with Bacon"],
+      "keywords": ["美式培根起司通心粉", "mac and cheese with bacon", "培根", "起司", "通心粉"]
+    },
+    {
+      "name": "義式培根蛋醬義大利麵",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Carbonara"],
+      "keywords": ["義式培根蛋醬義大利麵", "carbonara", "培根", "蛋", "義大利麵"]
+    },
+    {
+      "name": "義式波隆那肉醬麵",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Bolognese"],
+      "keywords": ["義式波隆那肉醬麵", "bolognese", "絞肉", "番茄", "義大利麵"]
+    },
+    {
+      "name": "西班牙海鮮肉腸燉飯",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Paella"],
+      "keywords": ["西班牙海鮮肉腸燉飯", "paella", "西班牙香腸", "海鮮", "米"]
+    },
+    {
+      "name": "香煎豬里肌配蘑菇醬",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Pork Tenderloin with Mushroom Sauce"],
+      "keywords": ["香煎豬里肌配蘑菇醬", "pork tenderloin with mushroom sauce", "豬里肌", "蘑菇"]
+    },
+    {
+      "name": "德式香腸炒酸菜",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Sauerkraut with Sausages"],
+      "keywords": ["德式香腸炒酸菜", "sauerkraut with sausages", "酸菜", "香腸"]
+    },
+    {
+      "name": "美式培根裹蘆筍",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Bacon-Wrapped Asparagus"],
+      "keywords": ["美式培根裹蘆筍", "bacon-wrapped asparagus", "培根", "蘆筍"]
+    },
+    {
+      "name": "瑞典肉丸",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Swedish Meatballs"],
+      "keywords": ["瑞典肉丸", "swedish meatballs", "肉丸", "奶油醬"]
+    },
+    {
+      "name": "比利時啤酒燉豬肉",
+      "region": "western",
+      "category": "豬肉與香腸",
+      "aliases": ["Carbonnade Flamande"],
+      "keywords": ["比利時啤酒燉豬肉", "carbonnade flamande", "豬肉", "啤酒", "洋蔥"]
+    },
+
+    {
+      "name": "英式炸魚薯條",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Fish and Chips"],
+      "keywords": ["英式炸魚薯條", "fish and chips", "白肉魚", "馬鈴薯"]
+    },
+    {
+      "name": "香煎干貝配蒜味奶油醬",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Pan-Seared Scallops"],
+      "keywords": ["香煎干貝配蒜味奶油醬", "pan-seared scallops", "干貝", "奶油", "蒜"]
+    },
+    {
+      "name": "美式蟹肉餅",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Crab Cakes"],
+      "keywords": ["美式蟹肉餅", "crab cakes", "蟹肉", "麵包粉"]
+    },
+    {
+      "name": "白酒蒜香燉淡菜",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Moules Marinieres", "Moules Mariniere"],
+      "keywords": ["白酒蒜香燉淡菜", "moules marinieres", "淡菜", "白酒", "蒜"]
+    },
+    {
+      "name": "法式馬賽魚湯",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Bouillabaisse"],
+      "keywords": ["法式馬賽魚湯", "bouillabaisse", "魚湯", "番紅花", "海鮮"]
+    },
+    {
+      "name": "香煎鮭魚排配檸檬蒔蘿醬",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Pan-Seared Salmon"],
+      "keywords": ["香煎鮭魚排配檸檬蒔蘿醬", "pan-seared salmon", "鮭魚", "檸檬", "蒔蘿"]
+    },
+    {
+      "name": "美式蛤蜊濃湯",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["New England Clam Chowder"],
+      "keywords": ["美式蛤蜊濃湯", "new england clam chowder", "蛤蜊", "奶油", "馬鈴薯"]
+    },
+    {
+      "name": "蒜香奶油蝦",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Garlic Butter Shrimp Scampi"],
+      "keywords": ["蒜香奶油蝦", "garlic butter shrimp scampi", "蝦", "奶油", "蒜"]
+    },
+    {
+      "name": "義式番茄燉魚",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Aqua Pazza"],
+      "keywords": ["義式番茄燉魚", "aqua pazza", "白肉魚", "番茄", "白酒"]
+    },
+    {
+      "name": "西班牙蒜味蝦",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Gambas al Ajillo"],
+      "keywords": ["西班牙蒜味蝦", "gambas al ajillo", "蝦", "蒜", "橄欖油"]
+    },
+    {
+      "name": "地中海烤鱸魚",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Baked Sea Bass"],
+      "keywords": ["地中海烤鱸魚", "baked sea bass", "鱸魚", "檸檬", "香草"]
+    },
+    {
+      "name": "路易斯安那肯瓊海鮮桶",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Cajun Seafood Boil"],
+      "keywords": ["路易斯安那肯瓊海鮮桶", "cajun seafood boil", "蝦", "玉米", "馬鈴薯"]
+    },
+    {
+      "name": "英式海鮮派",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Fisherman's Pie"],
+      "keywords": ["英式海鮮派", "fisherman's pie", "海鮮", "馬鈴薯泥"]
+    },
+    {
+      "name": "煙燻鮭魚鹹派",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Salmon Quiche"],
+      "keywords": ["煙燻鮭魚鹹派", "salmon quiche", "鮭魚", "鹹派", "鮮奶油"]
+    },
+    {
+      "name": "鮪魚起司通心粉砂鍋",
+      "region": "western",
+      "category": "海鮮與魚類",
+      "aliases": ["Tuna Noodle Casserole"],
+      "keywords": ["鮪魚起司通心粉砂鍋", "tuna noodle casserole", "鮪魚", "通心粉", "起司"]
+    },
+
+    {
+      "name": "法式培根烘蛋",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Quiche Lorraine"],
+      "keywords": ["法式培根烘蛋", "quiche lorraine", "蛋", "培根", "鮮奶油"]
+    },
+    {
+      "name": "夏克舒卡",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Shakshuka", "北非蛋"],
+      "keywords": ["夏克舒卡", "shakshuka", "番茄", "蛋", "甜椒"]
+    },
+    {
+      "name": "美式魔鬼蛋",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Deviled Eggs"],
+      "keywords": ["美式魔鬼蛋", "deviled eggs", "蛋", "美乃滋", "芥末"]
+    },
+    {
+      "name": "法式歐姆蛋",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Classic French Omelette"],
+      "keywords": ["法式歐姆蛋", "classic french omelette", "蛋", "奶油"]
+    },
+    {
+      "name": "義式烘蛋",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Frittata"],
+      "keywords": ["義式烘蛋", "frittata", "蛋", "起司", "蔬菜"]
+    },
+    {
+      "name": "英式班尼迪克蛋",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Eggs Benedict"],
+      "keywords": ["英式班尼迪克蛋", "eggs benedict", "蛋", "荷蘭醬", "英式馬芬"]
+    },
+    {
+      "name": "希臘慕薩卡",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Moussaka"],
+      "keywords": ["希臘慕薩卡", "moussaka", "茄子", "白醬", "絞肉"]
+    },
+    {
+      "name": "義式波特菇漢堡排",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Portobello Mushroom Burger"],
+      "keywords": ["義式波特菇漢堡排", "portobello mushroom burger", "波特菇", "漢堡"]
+    },
+    {
+      "name": "法式燉菜千層麵",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Vegetarian Lasagna"],
+      "keywords": ["法式燉菜千層麵", "vegetarian lasagna", "千層麵", "番茄", "起司"]
+    },
+    {
+      "name": "起司焗烤花椰菜",
+      "region": "western",
+      "category": "蛋豆腐素食",
+      "aliases": ["Cauliflower Cheese"],
+      "keywords": ["起司焗烤花椰菜", "cauliflower cheese", "花椰菜", "起司", "白醬"]
+    },
+
+    {
+      "name": "法式洋蔥湯",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["French Onion Soup"],
+      "keywords": ["法式洋蔥湯", "french onion soup", "洋蔥", "高湯", "起司"]
+    },
+    {
+      "name": "美式奶油南瓜濃湯",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Roasted Pumpkin Soup"],
+      "keywords": ["美式奶油南瓜濃湯", "roasted pumpkin soup", "南瓜", "鮮奶油"]
+    },
+    {
+      "name": "義式蔬菜湯",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Minestrone"],
+      "keywords": ["義式蔬菜湯", "minestrone", "番茄", "豆子", "蔬菜"]
+    },
+    {
+      "name": "法式普羅旺斯燉菜",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Ratatouille"],
+      "keywords": ["法式普羅旺斯燉菜", "ratatouille", "茄子", "櫛瓜", "番茄"]
+    },
+    {
+      "name": "凱薩沙拉",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Caesar Salad"],
+      "keywords": ["凱薩沙拉", "caesar salad", "蘿蔓", "凱薩醬", "麵包丁"]
+    },
+    {
+      "name": "希臘沙拉",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Greek Salad"],
+      "keywords": ["希臘沙拉", "greek salad", "番茄", "小黃瓜", "菲達起司"]
+    },
+    {
+      "name": "美式華道夫沙拉",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Waldorf Salad"],
+      "keywords": ["美式華道夫沙拉", "waldorf salad", "蘋果", "芹菜", "核桃"]
+    },
+    {
+      "name": "法式尼斯沙拉",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Nicoise Salad"],
+      "keywords": ["法式尼斯沙拉", "nicoise salad", "鮪魚", "四季豆", "水煮蛋"]
+    },
+    {
+      "name": "美式奶油馬鈴薯泥",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Mashed Potatoes"],
+      "keywords": ["美式奶油馬鈴薯泥", "mashed potatoes", "馬鈴薯", "奶油", "牛奶"]
+    },
+    {
+      "name": "英式烤馬鈴薯塊",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Roast Potatoes"],
+      "keywords": ["英式烤馬鈴薯塊", "roast potatoes", "馬鈴薯", "迷迭香"]
+    },
+    {
+      "name": "香煎抱子甘藍配培根",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Pan-Seared Brussels Sprouts"],
+      "keywords": ["香煎抱子甘藍配培根", "pan-seared brussels sprouts", "抱子甘藍", "培根"]
+    },
+    {
+      "name": "美式捲心菜沙拉",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Coleslaw"],
+      "keywords": ["美式捲心菜沙拉", "coleslaw", "高麗菜", "美乃滋"]
+    },
+    {
+      "name": "起司焗烤馬鈴薯",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Potato Gratin", "Dauphinois"],
+      "keywords": ["起司焗烤馬鈴薯", "potato gratin", "dauphinois", "馬鈴薯", "鮮奶油"]
+    },
+    {
+      "name": "蒜香烤綜合菇",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Garlic Roasted Mushrooms"],
+      "keywords": ["蒜香烤綜合菇", "garlic roasted mushrooms", "綜合菇", "蒜"]
+    },
+    {
+      "name": "美式奶油玉米",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Creamed Corn"],
+      "keywords": ["美式奶油玉米", "creamed corn", "玉米", "奶油"]
+    },
+    {
+      "name": "蜜汁烤紅蘿蔔",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Honey Glazed Carrots"],
+      "keywords": ["蜜汁烤紅蘿蔔", "honey glazed carrots", "紅蘿蔔", "蜂蜜"]
+    },
+    {
+      "name": "香煎蘆筍配帕馬森起司",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Pan-Fried Asparagus"],
+      "keywords": ["香煎蘆筍配帕馬森起司", "pan-fried asparagus", "蘆筍", "帕馬森"]
+    },
+    {
+      "name": "義式番茄起司沙拉",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Caprese Salad"],
+      "keywords": ["義式番茄起司沙拉", "caprese salad", "番茄", "莫札瑞拉", "羅勒"]
+    },
+    {
+      "name": "德式溫馬鈴薯沙拉",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["German Potato Salad"],
+      "keywords": ["德式溫馬鈴薯沙拉", "german potato salad", "馬鈴薯", "培根", "芥末"]
+    },
+    {
+      "name": "英式約克郡布丁",
+      "region": "western",
+      "category": "湯品蔬菜副菜",
+      "aliases": ["Yorkshire Pudding"],
+      "keywords": ["英式約克郡布丁", "yorkshire pudding", "麵粉", "蛋", "牛奶"]
+    },
+
+    {
+      "name": "老奶奶檸檬磅蛋糕",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Lemon Pound Cake"],
+      "keywords": ["老奶奶檸檬磅蛋糕", "lemon pound cake", "檸檬", "奶油", "麵粉"]
+    },
+    {
+      "name": "美式巧克力布朗尼",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Brownies"],
+      "keywords": ["美式巧克力布朗尼", "brownies", "巧克力", "奶油", "麵粉"]
+    },
+    {
+      "name": "美式金黃布朗尼",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Blondies"],
+      "keywords": ["美式金黃布朗尼", "blondies", "黑糖", "奶油", "麵粉"]
+    },
+    {
+      "name": "巴斯克焦香乳酪蛋糕",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Basque Cheesecake"],
+      "keywords": ["巴斯克焦香乳酪蛋糕", "basque cheesecake", "奶油乳酪", "鮮奶油", "蛋"]
+    },
+    {
+      "name": "免烤箱義式提拉米蘇",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Tiramisu"],
+      "keywords": ["免烤箱義式提拉米蘇", "tiramisu", "馬斯卡彭", "手指餅乾", "咖啡"]
+    },
+    {
+      "name": "免烤箱生巧克力塔",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["No Bake Chocolate Tart"],
+      "keywords": ["免烤箱生巧克力塔", "no bake chocolate tart", "巧克力", "鮮奶油", "餅乾底"]
+    },
+    {
+      "name": "大理石磅蛋糕",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Marble Pound Cake"],
+      "keywords": ["大理石磅蛋糕", "marble pound cake", "可可", "奶油", "麵粉"]
+    },
+    {
+      "name": "翻轉蘋果蛋糕",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Upside Down Apple Cake"],
+      "keywords": ["翻轉蘋果蛋糕", "upside down apple cake", "蘋果", "奶油", "糖"]
+    },
+    {
+      "name": "藍莓優格馬芬",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Blueberry Yogurt Muffins"],
+      "keywords": ["藍莓優格馬芬", "blueberry yogurt muffins", "藍莓", "優格", "麵粉"]
+    },
+    {
+      "name": "香蕉核桃磅蛋糕",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Banana Walnut Pound Cake"],
+      "keywords": ["香蕉核桃磅蛋糕", "banana walnut pound cake", "香蕉", "核桃", "麵粉"]
+    },
+    {
+      "name": "美式杯子蛋糕",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Cupcakes", "杯子蛋糕", "cupcake"],
+      "keywords": ["美式杯子蛋糕", "cupcakes", "cupcake", "麵粉", "蛋", "奶油"]
+    },
+    {
+      "name": "戚風蛋糕",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["chiffon cake", "戚風"],
+      "keywords": ["戚風蛋糕", "chiffon cake", "蛋糕", "蛋黃", "蛋白", "麵粉", "沙拉油"]
+    },
+    {
+      "name": "胡蘿蔔堅果蛋糕",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Carrot Nut Cake"],
+      "keywords": ["胡蘿蔔堅果蛋糕", "carrot nut cake", "胡蘿蔔", "核桃", "肉桂"]
+    },
+    {
+      "name": "免烤箱鮮奶酪",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Panna Cotta", "奶酪"],
+      "keywords": ["免烤箱鮮奶酪", "panna cotta", "鮮奶油", "牛奶", "吉利丁", "香草", "奶酪"]
+    },
+    {
+      "name": "法式米布丁",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Rice Pudding"],
+      "keywords": ["法式米布丁", "rice pudding", "白飯", "牛奶", "糖"]
+    },
+    {
+      "name": "燕麥脆片巧克力能量條",
+      "region": "western",
+      "category": "甜點蛋糕",
+      "aliases": ["Chocolate Oat Energy Bars"],
+      "keywords": ["燕麥脆片巧克力能量條", "chocolate oat energy bars", "燕麥", "堅果", "蜂蜜", "巧克力"]
+    },
+
+    {
+      "name": "美式鄉村瘋狂蘋果派",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Rustic Apple Pie"],
+      "keywords": ["美式鄉村瘋狂蘋果派", "rustic apple pie", "蘋果", "派皮"]
+    },
+    {
+      "name": "法式鄉村水果塔",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Galette"],
+      "keywords": ["法式鄉村水果塔", "galette", "水果", "派皮"]
+    },
+    {
+      "name": "燕麥水果碎屑派",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Apple Crisp", "Berry Crisp"],
+      "keywords": ["燕麥水果碎屑派", "apple crisp", "berry crisp", "水果", "燕麥", "奶油"]
+    },
+    {
+      "name": "英式麵包布丁",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Bread Pudding"],
+      "keywords": ["英式麵包布丁", "bread pudding", "吐司", "蛋奶液", "葡萄乾"]
+    },
+    {
+      "name": "法式焦糖烤布蕾",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Creme Brulee", "Creme Brulee"],
+      "keywords": ["法式焦糖烤布蕾", "creme brulee", "蛋黃", "鮮奶油", "砂糖"]
+    },
+    {
+      "name": "美式南瓜派",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Pumpkin Pie"],
+      "keywords": ["美式南瓜派", "pumpkin pie", "南瓜泥", "派皮", "肉桂"]
+    },
+    {
+      "name": "美式胡桃派",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Pecan Pie"],
+      "keywords": ["美式胡桃派", "pecan pie", "胡桃", "糖漿", "黑糖"]
+    },
+    {
+      "name": "法式克拉芙蒂",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Clafoutis"],
+      "keywords": ["法式克拉芙蒂", "clafoutis", "櫻桃", "蛋奶液"]
+    },
+    {
+      "name": "美式香蕉奶油派",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Banana Cream Pie"],
+      "keywords": ["美式香蕉奶油派", "banana cream pie", "香蕉", "卡士達", "鮮奶油"]
+    },
+    {
+      "name": "蜜桃微波杯",
+      "region": "western",
+      "category": "甜點派塔",
+      "aliases": ["Microwave Peach Cup"],
+      "keywords": ["蜜桃微波杯", "microwave peach cup", "蜜桃", "餅乾碎", "微波"]
+    },
+
+    {
+      "name": "美式經典軟餅乾",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Classic Soft Cookies"],
+      "keywords": ["美式經典軟餅乾", "classic soft cookies", "巧克力豆", "奶油", "麵粉"]
+    },
+    {
+      "name": "英式傳統司康",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Scones"],
+      "keywords": ["英式傳統司康", "scones", "麵粉", "奶油", "牛奶"]
+    },
+    {
+      "name": "英式奶油酥餅",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Shortbread"],
+      "keywords": ["英式奶油酥餅", "shortbread", "奶油", "糖", "麵粉"]
+    },
+    {
+      "name": "燕麥葡萄乾餅乾",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Oatmeal Raisin Cookies"],
+      "keywords": ["燕麥葡萄乾餅乾", "oatmeal raisin cookies", "燕麥", "葡萄乾"]
+    },
+    {
+      "name": "起司雪球餅乾",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Snowball Cookies"],
+      "keywords": ["起司雪球餅乾", "snowball cookies", "奶油", "糖粉", "起司"]
+    },
+    {
+      "name": "花生醬脆餅",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Peanut Butter Cookies"],
+      "keywords": ["花生醬脆餅", "peanut butter cookies", "花生醬", "蛋", "糖"]
+    },
+    {
+      "name": "義式堅果脆餅",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Biscotti"],
+      "keywords": ["義式堅果脆餅", "biscotti", "堅果", "麵粉", "蛋"]
+    },
+    {
+      "name": "雙重巧克力軟餅乾",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Double Chocolate Cookies"],
+      "keywords": ["雙重巧克力軟餅乾", "double chocolate cookies", "可可粉", "巧克力碎"]
+    },
+    {
+      "name": "果醬Thumbprint餅乾",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Thumbprint Cookies"],
+      "keywords": ["果醬thumbprint餅乾", "thumbprint cookies", "果醬", "餅乾"]
+    },
+    {
+      "name": "法式瑪德蓮",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Madeleines"],
+      "keywords": ["法式瑪德蓮", "madeleines", "蛋", "奶油", "麵粉"]
+    },
+    {
+      "name": "法式費南雪",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Financiers"],
+      "keywords": ["法式費南雪", "financiers", "焦化奶油", "杏仁粉", "蛋白"]
+    },
+    {
+      "name": "薑餅人餅乾",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Gingerbread Cookies"],
+      "keywords": ["薑餅人餅乾", "gingerbread cookies", "薑粉", "肉桂", "糖霜"]
+    },
+    {
+      "name": "美式黑白餅乾",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Black and White Cookies"],
+      "keywords": ["美式黑白餅乾", "black and white cookies", "香草糖霜", "巧克力糖霜"]
+    },
+    {
+      "name": "肉桂糖霜扭扭酥",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["Cinnamon Puff Twists"],
+      "keywords": ["肉桂糖霜扭扭酥", "cinnamon puff twists", "酥皮", "肉桂糖"]
+    },
+    {
+      "name": "美式營火烤棉花糖夾心餅",
+      "region": "western",
+      "category": "餅乾司康",
+      "aliases": ["S'mores", "Smores"],
+      "keywords": ["美式營火烤棉花糖夾心餅", "s'mores", "棉花糖", "巧克力", "餅乾"]
+    },
+
+    {
+      "name": "美式平底鍋熱鬆餅",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["Pancakes"],
+      "keywords": ["美式平底鍋熱鬆餅", "pancakes", "麵粉", "牛奶", "蛋"]
+    },
+    {
+      "name": "法式家常可麗餅",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["Crepes"],
+      "keywords": ["法式家常可麗餅", "crepes", "麵粉", "牛奶", "蛋"]
+    },
+    {
+      "name": "西班牙吉拿棒",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["Churros"],
+      "keywords": ["西班牙吉拿棒", "churros", "麵糊", "肉桂糖"]
+    },
+    {
+      "name": "格子鬆餅",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["Waffles"],
+      "keywords": ["格子鬆餅", "waffles", "麵粉", "牛奶", "蛋"]
+    },
+    {
+      "name": "義式阿法奇朵",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["Affogato"],
+      "keywords": ["義式阿法奇朵", "affogato", "香草冰淇淋", "義式濃縮咖啡"]
+    },
+    {
+      "name": "焦糖香煎香蕉",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["Caramelized Bananas"],
+      "keywords": ["焦糖香煎香蕉", "caramelized bananas", "香蕉", "奶油", "砂糖"]
+    },
+    {
+      "name": "美式傳統奶昔",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["Milkshake"],
+      "keywords": ["美式傳統奶昔", "milkshake", "冰淇淋", "牛奶"]
+    },
+    {
+      "name": "鮮奶油草莓鬆餅塔",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["Strawberry Pancake Stack"],
+      "keywords": ["鮮奶油草莓鬆餅塔", "strawberry pancake stack", "鬆餅", "草莓", "鮮奶油"]
+    },
+    {
+      "name": "免揉肉桂捲",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["No Knead Cinnamon Rolls"],
+      "keywords": ["免揉肉桂捲", "no knead cinnamon rolls", "麵團", "肉桂", "黑糖"]
+    },
+    {
+      "name": "法式吐司",
+      "region": "western",
+      "category": "平底鍋甜點",
+      "aliases": ["French Toast"],
+      "keywords": ["法式吐司", "french toast", "吐司", "蛋奶液", "奶油"]
+    }
+  ]
+}
