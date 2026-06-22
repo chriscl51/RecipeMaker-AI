@@ -1,75 +1,137 @@
-# RecipeMaker-AI + Ollama + 本地 Stable Diffusion
+# RecipeMaker-AI
 
-## MacBook Pro M4 邊緣運算專題實作手冊
+## 本地邊緣 AI 食譜生成系統 — MacBook Pro M4 專題實作手冊
 
-> **💡 M4 晶片效能提示**：本手冊已針對 M4 / M4 Pro / M4 Max 晶片的統一記憶體架構（UMA）與 Metal 效能加速（MPS）進行深度優化，全面啟用半精度（Float16）硬體加速，大幅提升食譜與圖像的生成速度。
+> **💡 M4 晶片效能提示**：本系統已針對 Apple Silicon M4 / M4 Pro / M4 Max 的統一記憶體架構（UMA）與 Metal 效能加速（MPS）深度優化，全面啟用半精度（Float16）硬體加速，大幅提升食譜生成與料理示意圖的渲染速度。
+
+---
 
 ## 目錄
 
-1. 文件目的
-2. 先備條件與 M4 架構亮點
-3. 架構概覽
-4. VSCode 專案管理設定
-5. 安裝 Homebrew 與 M4 環境依賴
-6. 安裝 Ollama 與升級 Llama 3.2 3B 模型
-7. 下載 RecipeMaker-AI 專案
-8. 設定後端與前端環境（Python 3.11 優化）
-9. 安裝 Stable Diffusion WebUI（M4 速度解放版）
-10. 開啟 API 與連線測試
-11. 整合生圖功能（Python 程式碼優化）
-12. VSCode 多專案管理與服務對照表
-13. 驗收流程
-14. 常見問題排查
-15. 最小可展示版本（MVP）
-16. M4 一鍵安裝指令總表
-17. 結語
+1. [文件目的](#1-文件目的)
+2. [系統架構概覽](#2-系統架構概覽)
+3. [專案結構](#3-專案結構)
+4. [先備條件](#4-先備條件)
+5. [快速開始](#5-快速開始)
+   - [安裝 Homebrew 與 M4 環境依賴](#51-安裝-homebrew-與-m4-環境依賴)
+   - [安裝 Ollama 與 Llama 3.2 模型](#52-安裝-ollama-與-llama-32-模型)
+   - [後端環境設定（FastAPI）](#53-後端環境設定fastapi)
+   - [前端環境設定（React）](#54-前端環境設定react)
+   - [安裝 Stable Diffusion WebUI（選配）](#55-安裝-stable-diffusion-webui選配)
+6. [環境變數設定（.env）](#6-環境變數設定env)
+7. [服務對照表](#7-服務對照表)
+8. [API 接口文件](#8-api-接口文件)
+9. [核心功能說明](#9-核心功能說明)
+10. [驗收流程](#10-驗收流程)
+11. [常見問題排查](#11-常見問題排查)
+12. [技術棧](#12-技術棧)
+13. [授權](#13-授權)
+
+---
 
 ## 1. 文件目的
-本手冊整理一套完全不需依賴外網、100% 在本機運行的 AI 專題部署流程。透過 MacBook Pro M4 的強大算力，同時驅動 YOLOv8 食材辨識、Llama 3.2 語言模型食譜生成、以及 Stable Diffusion 料理影像渲染，打造高整合度的終端 AI 應用。
 
-## 2. 先備條件與 M4 架構亮點
+本手冊整理一套**完全不需依賴外網、100% 在本機運行**的 AI 食譜生成系統部署流程。
 
-- **作業系統**：macOS (建議更新至最新版本以優化 Metal 驅動)。
-- **硬體優勢**：M4 晶片具備超高記憶體頻寬。不同於傳統 PC 需要昂貴的獨立顯卡，M4 的統一記憶體能讓內建 GPU 與神經網路引擎（Neural Engine）直接讀取大模型，生圖與推論速度極快。
-- **開發工具**：具備 Terminal（終端機）基本操作能力。
+透過 MacBook Pro M4 的強大算力，同時驅動：
+- **YOLOv8x** 食材辨識（自訓練模型）
+- **Llama 3.2 (3B)** 語言模型食譜生成（透過 Ollama）
+- **Stable Diffusion WebUI** 料理影像渲染（選配）
 
-## 3. 架構概覽
-整體流程由四個本地服務協作完成：
+打造高整合度的終端 AI 應用，適合 AI 課程期末展示。
 
-1. **React 前端**：使用者互動介面，負責拍攝/上傳食材照片。
-2. **FastAPI 後端**：核心中樞，運行 YOLOv8 辨識食材，並調度本地 API。
-3. **Ollama (LLM)**：接收食材清單，以 Llama 3.2 (3B) 模型生成結構化食譜與生圖 Prompt。
-4. **Stable Diffusion (API)**：接收生圖 Prompt，利用 M4 的 GPU 加速渲染出高畫質料理示意圖。
+---
 
-## 4. VSCode 專案管理設定
-建議先安裝 VSCode 擴充套件：`Python`、`Pylance`、`ESLint`、`GitLens`、`Markdown All in One`。
-
-### 4.1 打開專案
-Bash
+## 2. 系統架構概覽
 
 ```
-cd ~/AIProjects/RecipeMaker-AI
-code .
+使用者 (瀏覽器)
+      │
+      ▼
+┌─────────────────────────────────┐
+│   React 前端 (localhost:3000)    │
+│  - 食材上傳 / 手動新增            │
+│  - 食譜顯示 / 料理圖片展示        │
+│  - 小廚師互動聊天室               │
+│  - 自訂菜名 / 歷史紀錄生圖        │
+└─────────────┬───────────────────┘
+              │ HTTP (axios)
+              ▼
+┌─────────────────────────────────┐
+│  FastAPI 後端 (127.0.0.1:8000)  │
+│  - YOLOv8x 食材辨識              │
+│  - 食譜生成調度                  │
+│  - 多輪對話歷史管理               │
+│  - 繁中詞彙校正 (OpenCC)         │
+│  - 台灣常見食譜資料庫比對          │
+└────────┬────────────┬───────────┘
+         │            │
+         ▼            ▼
+┌──────────────┐  ┌──────────────────────────────┐
+│  Ollama LLM  │  │  Stable Diffusion WebUI      │
+│  (port 11434)│  │  (127.0.0.1:7860) — 選配     │
+│  llama3.2 3B │  │  UMA + Metal FP16 全速生圖   │
+└──────────────┘  └──────────────────────────────┘
 ```
 
-### 4.2 建議的 VSCode 全域設定 (`.vscode/settings.json`)
-JSON
+**離線容錯**：當 Stable Diffusion 服務離線時，後端自動回傳 `fallback_dish.png` 並給出友善提示，確保展示流暢不中斷。
+
+---
+
+## 3. 專案結構
 
 ```
-{
-  "files.encoding": "utf8",
-  "editor.formatOnSave": true,
-  "python.analysis.typeCheckingMode": "basic",
-  "python.terminal.activateEnvironment": true
-}
+RecipeMaker-AI/
+├── Backend/
+│   ├── main.py                          # FastAPI 主程式（全部後端邏輯）
+│   ├── requirements.txt                 # Python 依賴清單
+│   ├── yolo_fruits_and_vegetables_v8x.pt # 自訓練 YOLOv8x 食材辨識模型
+│   ├── test.py                          # API 測試腳本
+│   ├── data/
+│   │   └── common_recipe_catalog.json   # 台灣常見菜色資料庫
+│   └── uploads/                         # 上傳圖片暫存目錄（自動建立）
+│
+├── recipe-maker/                        # React 前端
+│   ├── public/
+│   │   └── index.html
+│   ├── src/
+│   │   ├── App.js                       # 主元件（含所有功能）
+│   │   ├── App.css                      # 全站樣式
+│   │   ├── index.js                     # React 入口
+│   │   ├── chef-avatar.png              # 小廚師頭像
+│   │   ├── user-avatar.png              # 使用者頭像
+│   │   └── fallback_dish.png            # 生圖離線備用圖片
+│   └── package.json
+│
+├── Output/                              # YOLO 辨識結果圖（自動存入）
+├── runs/                                # YOLO 推論暫存目錄
+├── tomato.jpg                           # 測試用食材圖片
+├── .gitignore
+├── LICENSE.txt
+└── README.md
 ```
 
-## 5. 安裝 Homebrew 與 M4 環境依賴
-M4 晶片搭配 **Python 3.11** 能獲得極佳的原生編譯優化與執行效率。
+---
 
-Bash
+## 4. 先備條件
 
-```
+| 項目 | 規格 |
+|---|---|
+| 作業系統 | macOS（建議更新至最新版本以優化 Metal 驅動） |
+| 硬體 | Apple M4 / M4 Pro / M4 Max（統一記憶體 ≥ 16 GB） |
+| Python | 3.11（建議，與 M4 原生編譯最佳化最匹配） |
+| Node.js | v18+ |
+| Git | 任意版本 |
+
+> **M4 硬體優勢**：不同於傳統 PC 需要昂貴的獨立顯卡，M4 統一記憶體讓 GPU 與神經網路引擎（Neural Engine）直接讀取大模型，推論與生圖速度極快。
+
+---
+
+## 5. 快速開始
+
+### 5.1 安裝 Homebrew 與 M4 環境依賴
+
+```bash
 # 安裝 Homebrew
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
@@ -77,212 +139,276 @@ Bash
 brew install cmake protobuf rust python@3.11 git wget
 ```
 
-## 6. 安裝 Ollama 與升級 Llama 3.2 3B 模型
-手冊捨棄了邏輯較弱的 1B 模型，直升 Llama 3.2 3B（30億參數）模型。M4 晶片能秒速載入並流暢運行該模型。
+### 5.2 安裝 Ollama 與 Llama 3.2 模型
 
-Bash
-
-```
+```bash
 # 安裝 Ollama 引擎
 curl -fsSL https://ollama.com/install.sh | sh
 
-# 下載並運行 Llama 3.2 3B 核心模型
+# 下載 Llama 3.2 3B 模型（M4 可秒速載入並流暢推論）
 ollama pull llama3.2
+
+# 驗證模型運作
 ollama run llama3.2
 ```
 
-## 7. 下載 RecipeMaker-AI 專案
-Bash
+### 5.3 後端環境設定（FastAPI）
 
-```
-mkdir -p ~/AIProjects
-cd ~/AIProjects
-git clone https://github.com/alok-ahirrao/RecipeMaker-AI.git
-```
+```bash
+cd RecipeMaker-AI/Backend
 
-## 8. 設定後端與前端環境
-
-### 8.1 FastAPI 後端設定
-使用 Python 3.11 建立虛擬環境，並額外安裝 `ollama` 官方套件。
-
-Bash
-
-```
-cd ~/AIProjects/RecipeMaker-AI/Backend
-# 指定使用 Python 3.11
+# 使用 Python 3.11 建立虛擬環境
 python3.11 -m venv Recipe_Chatbot
 source Recipe_Chatbot/bin/activate
 
-# 安裝專案依賴與 Ollama 套件
+# 安裝所有依賴
 pip install -r requirements.txt
-pip install ollama
 
 # 啟動後端服務
 uvicorn main:app --reload
 ```
 
-> **驗證**：打開瀏覽器訪問 `http://127.0.0.1:8000/docs`，看見 Swagger API 文件即代表成功。
+> ✅ **驗證**：開啟瀏覽器訪問 `http://127.0.0.1:8000/docs`，出現 Swagger API 互動文件即代表成功。
 
-### 8.2 React 前端設定
-Bash
+### 5.4 前端環境設定（React）
 
-```
-cd ~/AIProjects/RecipeMaker-AI/recipe-maker
+```bash
+cd RecipeMaker-AI/recipe-maker
+
+# 安裝 npm 依賴
 npm install
+
+# 啟動開發伺服器
 npm start
 ```
 
-> **驗證**：通常會在 `http://localhost:3000` 自動開啟前端網頁。
+> ✅ **驗證**：瀏覽器自動開啟 `http://localhost:3000` 前端頁面。
 
-## 9. 安裝 Stable Diffusion WebUI（M4 效能全開版）
+### 5.5 安裝 Stable Diffusion WebUI（選配）
+
 針對 M4 晶片優化，**移除舊款 Mac 必須使用的 `--no-half` 減速參數**，改用通道優先（`--opt-channelslast`）充分發揮 UMA 頻寬優勢。
 
-Bash
-
-```
-cd ~/AIProjects
+```bash
+# 複製 SD WebUI 原始碼
 git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git
 cd stable-diffusion-webui
 ```
 
-> **⚠️ 重要步驟**：請自行前往 Hugging Face 下載 Stable Diffusion 1.5 的基礎模型檔（如 `v1-5-pruned-emaonly.safetensors`），並放入 `~/AIProjects/stable-diffusion-webui/models/Stable-diffusion/` 目錄中。
-Bash
+> ⚠️ **重要**：請自行前往 [Hugging Face](https://huggingface.co/) 下載 Stable Diffusion 1.5 基礎模型（如 `v1-5-pruned-emaonly.safetensors`），放入 `stable-diffusion-webui/models/Stable-diffusion/` 目錄。
 
-```
-# M4 專屬高效啟動指令（開啟 API 模式並跳過 CUDA 測試）
+```bash
+# M4 專屬高效啟動（開啟 API 模式、跳過 CUDA 測試）
 ./webui.sh --api --opt-channelslast --skip-torch-cuda-test
 ```
 
-> **驗證**：看到 `http://127.0.0.1:7860` 提示即代表 WebUI 運作成功。
+> ✅ **驗證**：看到 `http://127.0.0.1:7860` 提示即代表 SD WebUI 運作成功。
 
-## 10. 開啟 API 與連線測試
-確保後端可成功透過 API 連入 Stable Diffusion。
+---
 
-- **驗證網址**：`http://127.0.0.1:7860/sdapi/v1/txt2img`
+## 6. 環境變數設定（.env）
 
-### 10.1 測試用 Python 腳本
-Python
+在 `Backend/` 目錄下建立 `.env` 檔案，可覆寫預設設定：
 
-```
-import requests
-
-response = requests.post(
-  "http://127.0.0.1:7860/sdapi/v1/txt2img",
-  json={
-    "prompt": "a delicious gourmet pasta plating, 8k resolution, studio food photography, depth of field",
-    "steps": 20
-  }
-)
-print("與 SD WebUI 連線狀態碼:", response.status_code)
+```env
+OLLAMA_MODEL=llama3.2
+STABLE_DIFFUSION_API_URL=http://127.0.0.1:7860/sdapi/v1/txt2img
+STABLE_DIFFUSION_FALLBACK_URL=http://127.0.0.1:7861/sdapi/v1/txt2img
 ```
 
-## 11. 整合生圖功能
-在 FastAPI 後端中，修改原有的生成邏輯。利用 `llama3.2` 生成高質量的英文 Prompt，再自動發送給 Stable Diffusion。
+| 變數 | 預設值 | 說明 |
+|---|---|---|
+| `OLLAMA_MODEL` | `llama3.2` | 指定使用的 Ollama 語言模型 |
+| `STABLE_DIFFUSION_API_URL` | `http://127.0.0.1:7860/...` | SD WebUI 主要 API 位址 |
+| `STABLE_DIFFUSION_FALLBACK_URL` | `http://127.0.0.1:7861/...` | SD WebUI 備援 API 位址 |
 
-Python
+---
 
-```
-import requests
-import ollama
+## 7. 服務對照表
 
-def generate_recipe_image(recipe_text):
-  # 1. 呼叫本地 Llama 3.2 3B 生成精準的生圖關鍵字
-  prompt_response = ollama.chat(
-    model="llama3.2",
-    messages=[
-      {
-        "role": "user",
-        "content": f"根據以下食譜內文，萃取出最適合呈現該料理的視覺外觀，並轉化成一段給 Stable Diffusion 用的英文 food photography 生圖 prompt (只需給 prompt 本身，不要有額外問候語): {recipe_text}"
-      }
-    ]
-  )
-  image_prompt = prompt_response["message"]["content"]
-    
-  # 2. 推送給本地 Stable Diffusion 進行 M4 硬體加速生圖
-  sd_response = requests.post(
-    "http://127.0.0.1:7860/sdapi/v1/txt2img",
-    json={
-      "prompt": image_prompt,
-      "steps": 25,
-      "width": 512,
-      "height": 512
-    }
-  )
-  return sd_response.json()
-```
+| # | 服務名稱 | 啟動指令 | 預設 Port | M4 加速狀態 |
+|---|---|---|---|---|
+| 1 | Ollama LLM | `ollama run llama3.2` | `127.0.0.1:11434` | ✅ Neural Engine 加速 |
+| 2 | FastAPI 後端 | `uvicorn main:app --reload` | `127.0.0.1:8000` | ✅ Python 3.11 優化 |
+| 3 | React 前端 | `npm start` | `localhost:3000` | ✅ 正常運作 |
+| 4 | Stable Diffusion | `./webui.sh --api --opt-channelslast --skip-torch-cuda-test` | `127.0.0.1:7860` | ✅ Metal GPU FP16 全速（選配） |
 
-## 12. VSCode 多專案管理與服務對照表
-建議在 VSCode 中將 `RecipeMaker-AI` 與 `stable-diffusion-webui` 資料夾一同加入工作區（Workspace）管理。
+---
 
-| 編號 | 本地服務名稱 | 核心啟動指令 | 預設監聽連接埠 (Port) | M4 加速狀態 |
-| --- | --- | --- | --- | --- |
-| 1 | Ollama 模型 | `ollama run llama3.2` | `127.0.0.1:11434` | Neural Engine 加速 |
-| 2 | FastAPI 後端 | `uvicorn main:app --reload` | `127.0.0.1:8000` | Python 3.11 優化 |
-| 3 | React 前端 | `npm start` | `localhost:3000` | 正常運作 |
-| 4 | Stable Diffusion | `./webui.sh --api --opt-channelslast --skip-torch-cuda-test` | `127.0.0.1:7860` | Metal GPU FP16 全速 |
-## 13. 驗收流程
+## 8. API 接口文件
 
-1. `ollama run llama3.2` 是否能在終端機秒速回應對話。
-2. `http://127.0.0.1:8000/docs` 能否正常開啟 Swagger。
-3. `http://localhost:3000` 前端頁面能否正常上傳照片。
-4. `http://127.0.0.1:7860` 能否開啟 Stable Diffusion 網頁。
-5. 前端上傳食材照片後，是否能在 **10 秒內**完成「辨識 → 3B 生成食譜 → 繪製示意圖」的全套流程。
+完整 Swagger 互動文件：`http://127.0.0.1:8000/docs`
 
-## 14. 常見問題排查
+### `POST /upload`
+接收最多 5 張食材圖片，使用 **YOLOv8x** 進行辨識並回傳各食材數量統計。
 
-- **Stable Diffusion 出現 LayerNorm 報錯或全黑圖**：M4 晶片對 Float16 支援極佳，若因系統版本舊有衝突，可在啟動參數最後補上 `--no-half-vae`。
-- **FastAPI 找不到 ollama 模組**：請確認啟動後端前，確實激活了虛擬環境（`source Recipe_Chatbot/bin/activate`），並執行了 `pip install ollama`。
-- **生圖速度緩慢**：請確認是否誤用了舊款 Mac 的 `--no-half` 參數，M4 晶片**不需要**該參數。
+**Request**：`multipart/form-data`，欄位 `files`（複數圖片）
 
-## 15. 最小可展示版本（MVP）
-
-- 前端上傳隨意食材圖（如：番茄、雞肉）。
-- 後端 YOLO 辨識出食材標籤。
-- 本地大模型 Llama 3.2 吐出完整中文食譜。
-- 本地 SD 自動生成一張色香味俱全的料理照片。
-
-## 16. M4 一鍵安裝指令總表
-可將以下終端機指令依序或打包執行：
-
-Bash
-
-```
-# 1. 環境依賴與 Homebrew 安裝
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install cmake protobuf rust python@3.11 git wget
-
-# 2. Ollama 部署與 Llama 3.2 3B 模型下載
-curl -fsSL https://ollama.com/install.sh | sh
-ollama pull llama3.2
-
-# 3. 複製並配置 RecipeMaker-AI 後端
-mkdir -p ~/AIProjects
-cd ~/AIProjects
-git clone https://github.com/alok-ahirrao/RecipeMaker-AI.git
-cd ~/AIProjects/RecipeMaker-AI/Backend
-python3.11 -m venv Recipe_Chatbot
-source Recipe_Chatbot/bin/activate
-pip install -r requirements.txt
-pip install ollama
-# 啟動後端指令: uvicorn main:app --reload
-
-# 4. 配置前端環境
-cd ~/AIProjects/RecipeMaker-AI/recipe-maker
-npm install
-# 啟動前端指令: npm start
-
-# 5. 複製並配置 Stable Diffusion WebUI
-cd ~/AIProjects
-git clone https://github.com/AUTOMATIC1111/stable-diffusion-webui.git
-# (注意：請在此時將下載好的模型放至 stable-diffusion-webui/models/Stable-diffusion/ 下)
-
-# 6. M4 全效能優化啟動 Stable Diffusion
-cd ~/AIProjects/stable-diffusion-webui
-./webui.sh --api --opt-channelslast --skip-torch-cuda-test
+**Response**：
+```json
+{
+  "files": [{"file_id": "...", "filename": "..."}],
+  "ingredients": {"tomato": 2, "onion": 1}
+}
 ```
 
-## 17. 結語
-RecipeMaker-AI 搭配 Ollama 與本地 Stable Diffusion 的組合，適合做成本機 AI 實作專案，因為食譜生成與圖片生成都可在 MacBook Pro 上本地完成，不必依賴雲端 API 才能展示完整流程。
+---
 
-若後續要再提升展示品質，可進一步加入語言自動辨識、甜點模式、食材庫管理，或把 Stable Diffusion 生圖結果回傳到 React 前端頁面中做完整呈現。
+### `POST /recipe`
+根據食材清單，調用 Ollama Llama 3.2 生成台灣家常菜食譜。
 
+**Request**：
+```json
+{"ingredients": ["番茄", "雞蛋"]}
+```
+
+**Response**：含 `title`、`subsections`（食材清單 + 料理步驟）、`html`（格式化 HTML）
+
+---
+
+### `POST /chatbot`
+支援多輪對話模式，後端維護最多 6 條歷史紀錄。回應自動經過 OpenCC 繁體中文轉換與烹飪詞彙校正。
+
+**Request**：
+```json
+{
+  "query": "可以用豬肉代替雞肉嗎？",
+  "ingredients_text": "番茄, 雞蛋",
+  "input_mode": "chat",
+  "generate_image": false,
+  "history": [
+    {"role": "user", "content": "..."},
+    {"role": "assistant", "content": "..."}
+  ]
+}
+```
+
+`input_mode` 可為：
+- `"chat"` — 純對話模式（不重新生成完整食譜）
+- `"text"` — 純文字輸入食材，生成食譜
+- `"auto"` — 自動判斷模式
+
+---
+
+### `POST /generate_image_from_dish`
+使用者手動輸入菜名 → Ollama 生成英文生圖 Prompt → Stable Diffusion 渲染料理圖。
+
+**Request**：
+```json
+{"dish_name": "番茄炒蛋"}
+```
+
+---
+
+### `POST /generate_image_from_history`
+從最近 4 條對話記錄中，由 Ollama 智慧萃取當前討論的料理名稱，並發送給 Stable Diffusion 生圖。
+
+**Request**：
+```json
+{
+  "history": [
+    {"role": "user", "content": "..."},
+    {"role": "assistant", "content": "..."}
+  ]
+}
+```
+
+---
+
+## 9. 核心功能說明
+
+### 9.1 食材辨識（YOLOv8x）
+- 使用自訓練的 `yolo_fruits_and_vegetables_v8x.pt` 模型
+- 支援單次最多 5 張圖片批次辨識
+- 自動聚合多圖的食材數量統計
+
+### 9.2 台灣常見食譜資料庫比對
+- 載入 `data/common_recipe_catalog.json`，收錄台灣家常菜名稱、別名、關鍵字、地區、分類
+- 使用者輸入或上傳食材時，系統自動在資料庫中模糊比對最接近的菜色，鎖定 Prompt 的料理名稱，避免模型自行發揮
+
+### 9.3 繁體中文校正（OpenCC + 自訂詞典）
+- 整合 OpenCC `s2twp` 簡轉繁台灣慣用詞
+- 自訂替換規則 50+ 條，例如：
+  - `土豆` → `馬鈴薯`
+  - `西红柿` → `番茄`
+  - `soy sauce` → `醬油`
+  - `simmer` → `小火燉`
+- 自動過濾泰文、阿拉伯文、梵文等非中英文字元
+
+### 9.4 Stable Diffusion 離線容錯
+- 後端依序嘗試主要 URL 與備援 URL
+- 全部失敗時回傳 `image: ""`，前端自動展示 `fallback_dish.png` 並顯示友善提示
+
+### 9.5 菜名萃取邏輯
+- **模式 1**：正則比對「我想做番茄炒蛋的食譜」等語句
+- **模式 2**：在 `common_recipe_catalog.json` 中滑動掃描使用者輸入
+- **模式 3**：比對引號中的字串（「...」或 "..."）
+- 確保食譜名稱一致、不因模型隨機性而產生差異
+
+---
+
+## 10. 驗收流程
+
+依序確認以下 5 個關鍵節點：
+
+1. ✅ `ollama run llama3.2` — 終端機能秒速回應對話
+2. ✅ `http://127.0.0.1:8000/docs` — Swagger 文件正常開啟
+3. ✅ `http://localhost:3000` — React 前端頁面正常顯示
+4. ✅ `http://127.0.0.1:7860`（選配）— Stable Diffusion WebUI 正常啟動
+5. ✅ 上傳食材圖片後，**10 秒內**完成「辨識 → 3B 生成食譜 → 渲染示意圖」完整流程
+
+---
+
+## 11. 常見問題排查
+
+| 問題 | 解決方法 |
+|---|---|
+| FastAPI 找不到 `ollama` 模組 | 確認已啟動虛擬環境 `source Recipe_Chatbot/bin/activate`，並執行 `pip install ollama` |
+| Stable Diffusion 生成全黑圖 | 在啟動參數後補上 `--no-half-vae` |
+| 生圖速度緩慢 | 確認未誤用舊款 Mac 的 `--no-half` 參數，M4 **不需要**該參數 |
+| CORS 錯誤 | 確認後端 `allow_origins=["*"]` 已設定，或確認前端請求的 Port 正確 |
+| OpenCC 找不到 | 執行 `pip install opencc-python-reimplemented` |
+| YOLOv8 模型找不到 | 確認 `yolo_fruits_and_vegetables_v8x.pt` 位於 `Backend/` 目錄下 |
+| 食譜出現亂碼或泰文 | 系統已內建自動過濾，若仍出現請重新發送請求，或升級 Ollama 版本 |
+
+---
+
+## 12. 技術棧
+
+### 後端
+| 套件 | 版本 | 用途 |
+|---|---|---|
+| `fastapi` | latest | Web 框架 |
+| `uvicorn` | latest | ASGI 伺服器 |
+| `ultralytics` | latest | YOLOv8x 食材辨識 |
+| `ollama` | latest | Llama 3.2 本地推論 |
+| `opencc-python-reimplemented` | latest | 簡繁中文轉換 |
+| `python-dotenv` | latest | 環境變數管理 |
+| `requests` | latest | SD WebUI HTTP 呼叫 |
+| `pydantic` | latest | 資料驗證 |
+| `werkzeug` | latest | 安全檔名處理 |
+
+### 前端
+| 套件 | 版本 | 用途 |
+|---|---|---|
+| `react` | 19.0 | UI 框架 |
+| `@mui/material` | 6.x | Material UI 元件庫 |
+| `axios` | 1.x | HTTP 請求 |
+| `marked` | 15.x | Markdown 渲染 |
+
+### AI 模型
+| 模型 | 來源 | 用途 |
+|---|---|---|
+| `yolo_fruits_and_vegetables_v8x.pt` | 自訓練 | 食材物件辨識 |
+| `llama3.2` (3B) | Ollama / Meta | 食譜生成與對話 |
+| Stable Diffusion 1.5 | AUTOMATIC1111 | 料理圖像生成（選配） |
+
+---
+
+## 13. 授權
+
+本專案依照 [LICENSE.txt](LICENSE.txt) 授權條款發布。
+
+---
+
+> **逢甲大學 AI 人工智慧概論 期末專案** — RecipeMaker-AI  
+> 結合 YOLOv8、Ollama Llama 3.2 與 Stable Diffusion 的本地端食譜生成系統

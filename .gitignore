@@ -1,2 +1,7 @@
 Backend/Recipe_Chatbot/
 recipe-maker/node_modules/
+**/__pycache__/
+Backend/uploads/
+runs/
+.DS_Store
+tomato.jpg

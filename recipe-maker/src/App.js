@@ -17,6 +17,7 @@ import AddIcon from "@mui/icons-material/Add";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import EditNoteIcon from "@mui/icons-material/EditNote";
+import RefreshIcon from "@mui/icons-material/Refresh";
 import BotLogo from "./chef-avatar.png";
 import Logo from "./2.png";
 import FallbackDish from "./fallback_dish.png";
@@ -269,14 +270,28 @@ function App() {
     }
   };
 
+  const handleClearImage = () => {
+    setGeneratedImage(null);
+    setGeneratedImagePrompt("");
+    setCustomDishName("");
+  };
+
+  // Remove any <img> tags that may come from Ollama hallucinations or stale blob URLs
+  const sanitizeBotHtml = (html) => {
+    return html
+      .replace(/<img[^>]*>/gi, '')           // strip bare <img> tags
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ''); // strip markdown ![alt](url)
+  };
+
   const addChatMessage = (isUser, content) => {
     const isCode = content.startsWith("<code>");
+    const safeContent = (!isUser && !isCode) ? sanitizeBotHtml(content) : content;
 
     setChatHistory((prev) => [
       ...prev,
       {
         isUser,
-        content,
+        content: safeContent,
         isHtml: !isCode,
         isCode,
       },
@@ -597,16 +612,40 @@ function App() {
             sx={{ mb: 1 }}
           />
 
-          <Button
-            variant="contained"
-            onClick={handleGenerateImageFromChat}
-            className="upload-button generate-action-button panel-button"
-            startIcon={<AutoAwesomeIcon />}
-            disableElevation
-            disabled={loading}
-          >
-            生成餐點圖
-          </Button>
+          <Box sx={{ display: "flex", gap: 1.5, mt: 1.25, width: "100%" }}>
+            <Button
+              variant="contained"
+              onClick={handleGenerateImageFromChat}
+              className="upload-button generate-action-button panel-button"
+              startIcon={<AutoAwesomeIcon />}
+              disableElevation
+              disabled={loading}
+              sx={{ flex: 1, mt: 0, width: "auto" }}
+            >
+              生成餐點圖
+            </Button>
+            <Button
+              variant="outlined"
+              onClick={handleClearImage}
+              className="upload-button panel-outline-button panel-button"
+              startIcon={<RefreshIcon />}
+              disableElevation
+              disabled={loading}
+              sx={{ 
+                flex: 1, 
+                mt: 0,
+                width: "auto",
+                borderColor: "#ef4444 !important",
+                color: "#fca5a5 !important",
+                "&:hover": {
+                  backgroundColor: "rgba(239, 68, 68, 0.08) !important",
+                  borderColor: "#f87171 !important"
+                }
+              }}
+            >
+              清除圖片
+            </Button>
+          </Box>
         </Box>
       </Box>
     </div>

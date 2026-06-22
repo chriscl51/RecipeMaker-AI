@@ -550,8 +550,7 @@ def looks_like_single_ingredient_query(text: str) -> bool:
 def generate_stable_diffusion_image(prompt: str) -> Dict[str, str]:
     payload = {
         "prompt": prompt,
-        "steps": 10,
-        "cfg_scale": 6.5,
+        "steps": 15,
         "width": 512,
         "height": 512,
     }
