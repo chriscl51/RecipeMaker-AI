@@ -19,6 +19,7 @@ import UploadFileIcon from "@mui/icons-material/UploadFile";
 import EditNoteIcon from "@mui/icons-material/EditNote";
 import BotLogo from "./chef-avatar.png";
 import Logo from "./2.png";
+import FallbackDish from "./fallback_dish.png";
 import "./App.css";
 import UploadIcon from "@mui/icons-material/Upload";
 import { marked } from "marked";
@@ -28,17 +29,15 @@ function App() {
   const [uploadedImagePreviews, setUploadedImagePreviews] = useState([]);
   const [ingredients, setIngredients] = useState([]);
   const [modifiedIngredients, setModifiedIngredients] = useState([]);
-  const [ingredientText, setIngredientText] = useState("");
   const [uploadedImageCount, setUploadedImageCount] = useState(0);
   const [chatHistory, setChatHistory] = useState([]);
   const [loading, setLoading] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [userQuery, setUserQuery] = useState("");
-  const [inputMode, setInputMode] = useState("image");
+  const [customDishName, setCustomDishName] = useState("");
   const [generatedImage, setGeneratedImage] = useState(null);
   const [generatedImagePrompt, setGeneratedImagePrompt] = useState("");
   const imageInputRef = useRef(null);
-  const textInputRef = useRef(null);
 
   const handleDragOver = (e) => {
     e.preventDefault();
@@ -94,16 +93,14 @@ function App() {
       setUploadedImageCount(files.length);
       setIngredients(detectedIngredients);
       setModifiedIngredients(detectedIngredients);
-      setIngredientText("");
-      setInputMode("image");
       setGeneratedImage(null);
       setGeneratedImagePrompt("");
       if (data.html) {
-        addChatMessage(false, `<h4>Auto Recipe:</h4>${data.html}`);
+        addChatMessage(false, `<h4>自動食譜：</h4>${data.html}`);
       } else {
         addChatMessage(
           false,
-          `<h4>Detected Ingredients:</h4><ul>${detectedIngredients
+          `<h4>辨識到的食材：</h4><ul>${detectedIngredients
             .map((ing) => `<li>${ing}</li>`)
             .join("")}</ul>`
         );
@@ -111,13 +108,13 @@ function App() {
       if (data.image) {
         setGeneratedImage(`data:image/png;base64,${data.image}`);
         setGeneratedImagePrompt(data.image_prompt || "");
-        addChatMessage(false, "Generated a recipe image based on the uploaded ingredients.");
+        addChatMessage(false, "已根據上傳的食材生成餐點圖。");
       }
     } catch (err) {
       setUploadedImageCount(0);
       setUploadedImagePreviews([]);
       setUploadedImage(null);
-      addChatMessage(false, "Error uploading the image. Please try again.");
+      addChatMessage(false, "上傳圖片失敗，請重試。");
     } finally {
       setLoading(false);
     }
@@ -139,11 +136,11 @@ function App() {
   };
 
   const handleGenerateRecipe = async () => {
-    if (modifiedIngredients.length === 0) {
-      addChatMessage(false, "No ingredients detected. Please upload an image first.");
+    if (modifiedIngredients.length === 0 || modifiedIngredients.every(i => i.trim() === "")) {
+      addChatMessage(false, "未偵測到或輸入食材，請先手動新增至少一項食材再生成食譜。");
       return;
     }
-  
+    
     setLoading(true);
     try {
       const response = await fetch("http://127.0.0.1:8000/recipe", {
@@ -151,14 +148,14 @@ function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ingredients: modifiedIngredients }),
       });
-  
+    
       const data = await response.json();
       console.log("Recipe response data:", data); // Debugging log
-  
+    
       if (!data || !data.subsections || !Array.isArray(data.subsections)) {
-        throw new Error("Invalid response format from the server.");
+        throw new Error("伺服器回傳格式不正確。");
       }
-  
+    
       const formattedContent = data.subsections
         .map((section) => {
           const contentList = Array.isArray(section.items)
@@ -166,77 +163,107 @@ function App() {
             : Array.isArray(section.steps)
             ? section.steps.map((step) => marked(step)).join("")
             : "";
-  
+    
           return `<h5>${section.heading}</h5>${contentList}`;
         })
         .join("");
-  
-      addChatMessage(false, `<h4>Generated Recipe:</h4>${formattedContent}`);
+    
+      addChatMessage(false, `<h4>生成食譜：</h4>${formattedContent}`);
     } catch (err) {
       console.error("Error generating recipe:", err.message);
-      addChatMessage(false, "Error generating the recipe. Please try again.");
+      addChatMessage(false, "生成食譜失敗，請重試。");
     } finally {
       setLoading(false);
     }
   };
-  
-  const handleChatQuerySubmit = async (generateImage = false) => {
-    const trimmedIngredientText = ingredientText.trim();
-    const trimmedUserQuery = userQuery.trim();
-    const hasImageIngredients = ingredients.length > 0;
-    const defaultQuery = "請根據這些食材推薦一道適合台式家常菜的食譜，並幫我生成料理照片。";
-    const effectiveMode = inputMode === "text" ? "text" : "image";
-    const requestQuery = trimmedUserQuery || defaultQuery;
-
-    if (effectiveMode === "text" && !trimmedIngredientText) {
-      addChatMessage(false, "請先輸入食材文字，例如：番茄、雞蛋、洋蔥。");
-      return;
-    }
-
-    if (effectiveMode !== "text" && !trimmedUserQuery && !hasImageIngredients) {
-      addChatMessage(false, "請先輸入問題或上傳圖片，再送出查詢。");
-      return;
-    }
-
-    addChatMessage(true, effectiveMode === "text" ? trimmedIngredientText : requestQuery);
-    setLoading(true);
     
+  const handleDirectChatSubmit = async () => {
+    const trimmedQuery = userQuery.trim();
+    if (!trimmedQuery) return;
+
+    addChatMessage(true, trimmedQuery);
+    setLoading(true);
+    setUserQuery(""); // Clear immediately
+
+    const condensedHistory = chatHistory.slice(-6).map(msg => ({
+      role: msg.isUser ? "user" : "assistant",
+      content: msg.content.replace(/<[^>]*>?/gm, '')
+    }));
+
     try {
       const response = await fetch("http://127.0.0.1:8000/chatbot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          query: requestQuery,
-          ingredients_text: effectiveMode === "text" ? trimmedIngredientText : "",
-          input_mode: effectiveMode,
-          generate_image: generateImage,
+          query: trimmedQuery,
+          ingredients_text: modifiedIngredients.join(", "),
+          input_mode: "chat",
+          history: condensedHistory
         }),
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(
-          `Server error: ${response.status} - ${errorData.detail || "Unknown error"}`
-        );
+        throw new Error("伺服器錯誤");
       }
 
       const data = await response.json();
       if (data.html) {
-        addChatMessage(false, `<h4>Response:</h4>${data.html}`);
-      } else {
-        addChatMessage(false, `<h4>Response:</h4>${data.details.join("<br/>")}`);
+        addChatMessage(false, data.html); // Conversation reply can just be plain or html
+      } else if (data.details) {
+        addChatMessage(false, data.details.join("<br/>"));
+      } else if (data.message) {
+        addChatMessage(false, data.message);
       }
+    } catch (err) {
+      addChatMessage(false, `錯誤：${err.message}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGenerateImageFromChat = async () => {
+    const trimmedCustomName = customDishName.trim();
+    if (!trimmedCustomName && chatHistory.length === 0) {
+      addChatMessage(false, "請先輸入想生成的菜名，或開始與小廚師討論食譜再進行生成。");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      let response;
+      if (trimmedCustomName) {
+        response = await fetch("http://127.0.0.1:8000/generate_image_from_dish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ dish_name: trimmedCustomName }),
+        });
+      } else {
+        const condensedHistory = chatHistory.slice(-6).map(msg => ({
+          role: msg.isUser ? "user" : "assistant",
+          content: msg.content.replace(/<[^>]*>?/gm, '')
+        }));
+        response = await fetch("http://127.0.0.1:8000/generate_image_from_history", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ history: condensedHistory }),
+        });
+      }
+
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.detail || "伺服器錯誤");
+      }
+
+      const data = await response.json();
       if (data.image) {
         setGeneratedImage(`data:image/png;base64,${data.image}`);
         setGeneratedImagePrompt(data.image_prompt || "");
-        addChatMessage(false, "Generated a recipe image based on the suggested dish.");
-      }
-      if (effectiveMode !== "text") {
-        setUserQuery("");
+        addChatMessage(false, `已經根據「${data.dish_name}」為您生成餐點圖。`);
       }
     } catch (err) {
-      addChatMessage(false, `Error: ${err.message}. Please try again.`);
-      console.error("Error during chat query:", err);
+      setGeneratedImage(FallbackDish);
+      setGeneratedImagePrompt("（AI 繪圖伺服器離線，已載入模擬餐點圖）");
+      addChatMessage(false, `⚠️ 餐點圖生成伺服器暫時離線。小廚師已為您載入推薦料理的示意圖！`);
     } finally {
       setLoading(false);
     }
@@ -283,13 +310,14 @@ function App() {
           >
             <UploadIcon sx={{ fontSize: 60, color: '#3b82f6', mb: 2 }} />
             <Typography variant="h5" sx={{ color: 'white' }}>
-              Drop your image here!
+              拖曳圖片至此處上傳！
             </Typography>
           </Paper>
         </Box>
       )}
 
       <Box className="main-container workspace-grid">
+        {/* 左側欄位1：上傳面板 */}
         <Box className="workspace-panel upload-panel">
           <Box className="panel-header">
             <Box className="panel-icon">
@@ -309,14 +337,18 @@ function App() {
             {uploadedImageCount > 0 ? `已上傳 ${uploadedImageCount} 張圖片` : "尚未上傳圖片"}
           </Typography>
 
-          {ingredients.length > 0 && (
+          {ingredients.length > 0 ? (
             <Typography className="upload-ingredients">
               已辨識食材：{ingredients.join("、")}
             </Typography>
-          )}
+          ) : uploadedImageCount > 0 ? (
+            <Typography className="upload-ingredients" style={{ color: '#f59e0b' }}>
+              無法自動辨識食材，請在下方手動新增。
+            </Typography>
+          ) : null}
 
           <Typography className="panel-description">
-            選擇圖片後會自動上傳，成功後這裡會顯示張數與所有縮圖預覽。
+            選擇圖片後會自動上傳，成功後這裡會顯示預覽。
           </Typography>
 
           <Button
@@ -355,168 +387,86 @@ function App() {
               </Box>
             ) : (
               <Box className="panel-empty-state">
-                <Typography variant="body2">上傳後會在這裡顯示第一張圖片預覽</Typography>
+                <Typography variant="body2">上傳後顯示預覽</Typography>
               </Box>
             )}
           </Box>
-
-          {ingredients.length > 0 && (
-            <Box className="ingredient-editor">
-              <Typography variant="subtitle2" className="ingredient-editor-title">
-                辨識到的食材
-              </Typography>
-              <Box className="ingredient-items">
-                {modifiedIngredients.map((ingredient, index) => (
-                  <Box key={index} className="ingredient-item">
-                    <TextField
-                      value={ingredient}
-                      onChange={(e) => handleIngredientChange(e, index)}
-                      fullWidth
-                      variant="outlined"
-                      label={`食材 ${index + 1}`}
-                      margin="dense"
-                      InputProps={{
-                        sx: { color: "white" },
-                      }}
-                    />
-                    <IconButton
-                      onClick={() => handleRemoveIngredient(index)}
-                      size="small"
-                      className="ingredient-delete-button"
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Box>
-                ))}
-              </Box>
-              <Box className="panel-actions">
-                <Button
-                  variant="outlined"
-                  startIcon={<AddIcon />}
-                  onClick={handleAddIngredient}
-                  className="panel-outline-button"
-                >
-                  新增食材
-                </Button>
-                <Button
-                  variant="contained"
-                  className="generate-button"
-                  onClick={handleGenerateRecipe}
-                  disableElevation
-                >
-                  生成食譜
-                </Button>
-              </Box>
-            </Box>
-          )}
         </Box>
 
-        <Box className="workspace-panel text-panel">
+        {/* 左側欄位2：食材面板 */}
+        <Box className="workspace-panel ingredient-panel">
           <Box className="panel-header">
             <Box className="panel-icon secondary">
               <EditNoteIcon />
             </Box>
             <Box>
               <Typography variant="h6" className="panel-title">
-                輸入文字
+                確認與新增食材
               </Typography>
               <Typography className="panel-subtitle">
-                可以切換食材清單或一般提問
+                若 YOLO 辨識失敗或遺漏可手動編輯
               </Typography>
             </Box>
           </Box>
-
-          <Box className="mode-toggle">
-            <Button
-              variant={inputMode === "text" ? "contained" : "outlined"}
-              onClick={() => setInputMode("text")}
-              className={`mode-toggle-button ${inputMode === "text" ? "active" : ""}`}
-              disableElevation
-            >
-              食材文字
-            </Button>
-            <Button
-              variant={inputMode === "image" ? "contained" : "outlined"}
-              onClick={() => setInputMode("image")}
-              className={`mode-toggle-button ${inputMode === "image" ? "active" : ""}`}
-              disableElevation
-            >
-              一般提問
-            </Button>
-          </Box>
-
-          {inputMode === "text" ? (
-            <TextField
-              fullWidth
-              multiline
-              minRows={7}
-              variant="outlined"
-              placeholder="請輸入食材，例如：番茄、雞蛋、洋蔥、豆腐"
-              value={ingredientText}
-              onChange={(e) => {
-                setIngredientText(e.target.value);
-                setInputMode("text");
-              }}
-              inputRef={textInputRef}
-              className="panel-input"
-              InputProps={{
-                sx: {
-                  color: "white",
-                  "&::placeholder": {
-                    color: "rgba(255, 255, 255, 0.7)",
-                  },
-                },
-              }}
-            />
-          ) : (
-            <TextField
-              fullWidth
-              multiline
-              minRows={7}
-              variant="outlined"
-              placeholder="Ask about recipes, cooking tips, or ingredients..."
-              value={userQuery}
-              onChange={(e) => setUserQuery(e.target.value)}
-              className="panel-input"
-              InputProps={{
-                sx: {
-                  color: "white",
-                  "&::placeholder": {
-                    color: "rgba(255, 255, 255, 0.7)",
-                  },
-                },
-              }}
-            />
-          )}
-
-          <Box className="panel-actions">
-            <Button
-              variant="contained"
-              onClick={() => handleChatQuerySubmit(false)}
-              className="panel-primary-button"
-              disableElevation
-              startIcon={<SendIcon />}
-            >
-              送出
-            </Button>
-            <Button
-              variant="contained"
-              onClick={() => handleChatQuerySubmit(true)}
-              className="panel-secondary-button"
-              disableElevation
-              startIcon={<AutoAwesomeIcon />}
-            >
-              生成餐點圖
-            </Button>
+          
+          <Box className="ingredient-editor">
+            <Box className="ingredient-items">
+              {modifiedIngredients.map((ingredient, index) => (
+                <Box key={index} className="ingredient-item">
+                  <TextField
+                    value={ingredient}
+                    onChange={(e) => handleIngredientChange(e, index)}
+                    fullWidth
+                    variant="outlined"
+                    size="small"
+                    placeholder={`食材 ${index + 1}`}
+                    InputProps={{
+                      sx: { color: "white" },
+                    }}
+                  />
+                  <IconButton
+                    onClick={() => handleRemoveIngredient(index)}
+                    size="small"
+                    className="ingredient-delete-button"
+                  >
+                    <DeleteIcon />
+                  </IconButton>
+                </Box>
+              ))}
+              {modifiedIngredients.length === 0 && (
+                <Typography variant="body2" sx={{ color: '#94a3b8', mt: 1, mb: 1 }}>
+                  目前無食材，請點擊新增加入。
+                </Typography>
+              )}
+            </Box>
+            <Box className="panel-actions">
+              <Button
+                variant="outlined"
+                startIcon={<AddIcon />}
+                onClick={handleAddIngredient}
+                className="panel-outline-button"
+              >
+                新增食材
+              </Button>
+              <Button
+                variant="contained"
+                className="generate-button panel-primary-button"
+                onClick={handleGenerateRecipe}
+                disableElevation
+              >
+                生成食譜
+              </Button>
+            </Box>
           </Box>
         </Box>
 
+        {/* 中央欄位：聊天記錄 */}
         <Box className="workspace-panel chat-panel">
           <Box className="panel-header">
             <Avatar src={BotLogo} className="panel-avatar" />
             <Box>
               <Typography variant="h6" className="panel-title">
-                聊天紀錄
+                和小廚師一起討論食譜吧！
               </Typography>
               <Typography className="panel-subtitle">
                 {chatHistory.length > 0 ? `已累積 ${chatHistory.length} 則對話` : "小廚師會在這裡保留對話內容"}
@@ -543,15 +493,55 @@ function App() {
             ))}
             {loading && (
               <Box className="loading-spinner-container">
-                <img src={BotLogo} alt="Logo" className="logo" />
-                <div className="dot"></div>
-                <div className="dot"></div>
-                <div className="dot"></div>
+                <Typography variant="body2" color="#94a3b8">小廚師正在思考中...</Typography>
               </Box>
             )}
           </Box>
+
+          {/* 聊天輸入框 */}
+          <Box className="chat-input-container" sx={{ display: 'flex', gap: '0.5rem', mt: 1 }}>
+            <TextField
+              fullWidth
+              size="small"
+              variant="outlined"
+              placeholder="在此輸入問題，讓小廚師與 Ollama 互動回答..."
+              value={userQuery}
+              onChange={(e) => {
+                setUserQuery(e.target.value);
+              }}
+              onKeyPress={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  handleDirectChatSubmit();
+                }
+              }}
+              InputProps={{
+                sx: { 
+                  color: "white", 
+                  backgroundColor: "#334155", 
+                  borderRadius: "0.75rem", 
+                  "&::placeholder": { color: "rgba(255, 255, 255, 0.5)" } 
+                }
+              }}
+            />
+            <IconButton 
+              color="primary" 
+              onClick={() => handleDirectChatSubmit()}
+              disabled={loading || !userQuery.trim()}
+              sx={{ 
+                backgroundColor: "#3b82f6", 
+                color: "white", 
+                "&:hover": { backgroundColor: "#2563eb" }, 
+                "&.Mui-disabled": { backgroundColor: "rgba(59, 130, 246, 0.5)", color: "rgba(255, 255, 255, 0.5)" },
+                borderRadius: "0.75rem" 
+              }}
+            >
+              <SendIcon />
+            </IconButton>
+          </Box>
         </Box>
 
+        {/* 右側欄位：圖片生成結果 */}
         <Box className="workspace-panel image-panel">
           <Box className="panel-header">
             <Box className="panel-icon generate">
@@ -559,17 +549,17 @@ function App() {
             </Box>
             <Box>
               <Typography variant="h6" className="panel-title">
-                餐點圖
+                餐點圖預覽
               </Typography>
               <Typography className="panel-subtitle">
-                上傳圖片或輸入文字後即可生成
+                上傳或輸入後即可生成
               </Typography>
             </Box>
           </Box>
 
           <Box className="image-preview-panel">
             {generatedImage ? (
-              <Box sx={{ width: "100%" }}>
+              <Box sx={{ width: "100%", textAlign: "center" }}>
                 <img src={generatedImage} alt="Generated dish" className="uploaded-image" />
                 {generatedImagePrompt && (
                   <Typography variant="caption" sx={{ display: "block", mt: 1, color: "#cbd5e1" }}>
@@ -582,26 +572,38 @@ function App() {
             ) : (
               <Box className="image-placeholder generate-placeholder">
                 <AutoAwesomeIcon sx={{ fontSize: 60, color: "#f59e0b", mb: 2 }} />
-                <Typography variant="h6" className="placeholder-text">
-                  先完成上傳或輸入，再生成餐點圖
-                </Typography>
-                <Typography
-                  variant="body2"
-                  sx={{ color: "#cbd5e1", maxWidth: 260, mb: 2, lineHeight: 1.6 }}
-                >
-                  這裡只保留生成動作，不再提供第二個上傳入口。
+                <Typography variant="body1" className="placeholder-text" color="#cbd5e1">
+                  先完成上傳或輸入<br />再生成餐點圖
                 </Typography>
               </Box>
             )}
           </Box>
 
+          <TextField
+            fullWidth
+            size="small"
+            variant="outlined"
+            placeholder="輸入自訂菜名（如：牛肉麵）"
+            value={customDishName}
+            onChange={(e) => setCustomDishName(e.target.value)}
+            InputProps={{
+              sx: { 
+                color: "white", 
+                backgroundColor: "#334155", 
+                borderRadius: "0.75rem",
+                "&::placeholder": { color: "rgba(255, 255, 255, 0.5)" } 
+              }
+            }}
+            sx={{ mb: 1 }}
+          />
+
           <Button
             variant="contained"
-            onClick={() => handleChatQuerySubmit(true)}
+            onClick={handleGenerateImageFromChat}
             className="upload-button generate-action-button panel-button"
             startIcon={<AutoAwesomeIcon />}
             disableElevation
-            disabled={loading || (!ingredientText.trim() && ingredients.length === 0 && !userQuery.trim())}
+            disabled={loading}
           >
             生成餐點圖
           </Button>
